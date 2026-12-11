@@ -17,7 +17,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { buildAgentInstructions } from "@/lib/fim-shared"
+import { MAX_MESSAGE, MAX_TITLE, buildAgentInstructions } from "@/lib/fim-shared"
 import { CopyButton } from "./copy-button"
 
 function CodeBlock({ children }: { children: string }) {
@@ -140,12 +140,12 @@ curl -s -X POST ${origin}/api/notify \\
               <code className="font-mono text-emerald-400">{code}</code>
             </li>
             <li>
-              <code className="font-mono text-zinc-200">title</code>: até 80 caracteres,
-              resumo do resultado (ex.: &quot;Planilha pronta&quot;, &quot;Deploy
-              concluído&quot;)
+              <code className="font-mono text-zinc-200">title</code>: até {MAX_TITLE}{" "}
+              caracteres, resumo do resultado (ex.: &quot;Planilha pronta&quot;,
+              &quot;Deploy concluído&quot;)
             </li>
             <li>
-              <code className="font-mono text-zinc-200">message</code>: até 400
+              <code className="font-mono text-zinc-200">message</code>: até {MAX_MESSAGE}{" "}
               caracteres descrevendo o que foi feito e onde está o resultado
             </li>
             <li>O aviso é só um aviso: a IA não deve esperar resposta por esse canal</li>

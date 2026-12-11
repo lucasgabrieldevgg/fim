@@ -60,8 +60,8 @@ curl -s -X POST ${origin}/api/notify \\
 
 ## REGRAS DO CONTEÚDO
 - code: use EXATAMENTE este código: ${code}
-- title: até 80 caracteres, resumo do resultado (ex.: "Planilha pronta", "Deploy concluído").
-- message: até 400 caracteres descrevendo o que foi feito e onde está o resultado.
+- title: até ${MAX_TITLE} caracteres, resumo do resultado (ex.: "Planilha pronta", "Deploy concluído").
+- message: até ${MAX_MESSAGE} caracteres descrevendo o que foi feito e onde está o resultado.
 - Resposta 200 significa que o aviso foi aceito. Se der erro de rede, tente 1 vez mais.
 - A notificação é apenas um aviso: não espere resposta do usuário por esse canal.
 
