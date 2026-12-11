@@ -26,7 +26,7 @@ export function HowItWorks({ navigate }: { navigate: (to: string) => void }) {
       <Button
         variant="ghost"
         size="sm"
-        className="-ml-2 text-zinc-400"
+        className="-ml-2 min-h-11 text-zinc-300"
         onClick={() => navigate("#/")}
       >
         <ArrowLeft className="size-4" /> Voltar ao início
@@ -335,7 +335,7 @@ export function HowItWorks({ navigate }: { navigate: (to: string) => void }) {
             Quer começar?{" "}
             <button
               onClick={() => navigate("#/")}
-              className="inline-flex items-center gap-1 text-emerald-400 underline underline-offset-2"
+              className="inline-flex min-h-11 items-center gap-1 text-emerald-300 underline underline-offset-2"
             >
               Gere seu código <ArrowRight className="size-3.5" />
             </button>

@@ -11,12 +11,14 @@ export function CopyButton({
   size = "sm",
   variant = "outline",
   className,
+  "aria-label": ariaLabel,
 }: {
   text: string
   label?: string
   size?: "sm" | "default" | "lg"
   variant?: "outline" | "default" | "secondary" | "ghost"
   className?: string
+  "aria-label"?: string
 }) {
   const [copied, setCopied] = useState(false)
 
@@ -40,9 +42,18 @@ export function CopyButton({
   }
 
   return (
-    <Button size={size} variant={variant} onClick={copy} className={className}>
-      {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
+    <Button
+      size={size}
+      variant={variant}
+      onClick={copy}
+      className={className}
+      aria-label={ariaLabel ?? label ?? (copied ? "Copiado" : "Copiar")}
+    >
+      {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
       {label ?? (copied ? "Copiado" : "Copiar")}
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Copiado para a área de transferência" : ""}
+      </span>
     </Button>
   )
 }

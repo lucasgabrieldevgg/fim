@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { toast } from "sonner"
-import { CODE_REGEX, generateCode, isValidCode } from "@/lib/fim-shared"
+import { generateCode, isValidCode } from "@/lib/fim-shared"
 import { CopyButton } from "./copy-button"
 
 const CODES_KEY = "fim-codes"
@@ -115,8 +115,17 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-3">
+          <label htmlFor="codigo-canal" className="text-sm font-medium text-zinc-200">
+            Código do canal
+          </label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Input
+              id="codigo-canal"
+              autoComplete="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? "codigo-erro" : "codigo-ajuda"}
               value={code}
               onChange={(e) => {
                 setCode(e.target.value)
@@ -125,7 +134,6 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
               onKeyDown={(e) => e.key === "Enter" && openPanel(code.trim())}
               placeholder="fim-xxxxxxxxxxxx"
               className="h-11 flex-1 border-zinc-700 bg-zinc-950 font-mono"
-              aria-label="Código do canal"
               maxLength={64}
             />
             <div className="flex gap-3">
@@ -147,15 +155,23 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
               </Button>
             </div>
           </div>
-          {error && <p className="text-sm text-red-400">{error}</p>}
+          {error ? (
+            <p id="codigo-erro" role="alert" className="text-sm text-red-300">
+              {error}
+            </p>
+          ) : (
+            <p id="codigo-ajuda" className="text-sm text-zinc-400">
+              De 4 a 64 caracteres: letras, números, hífen ou sublinhado.
+            </p>
+          )}
           {recent.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-xs text-zinc-500">Seus canais recentes:</span>
+              <span className="text-xs text-zinc-400">Seus canais recentes:</span>
               {recent.map((c) => (
                 <button
                   key={c}
                   onClick={() => openPanel(c)}
-                  className="rounded-full border border-zinc-800 bg-zinc-950 px-3 py-1 font-mono text-xs text-emerald-400 transition-colors hover:border-emerald-700"
+                  className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 bg-zinc-950 px-4 font-mono text-sm text-emerald-300 transition-colors hover:border-emerald-500"
                 >
                   {c}
                 </button>
@@ -203,7 +219,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
       </ol>
 
       {/* Selos */}
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-500">
+      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-400">
         <span className="flex items-center gap-2">
           <BellRing className="size-4 text-emerald-500" /> Notificação + título customizado
         </span>

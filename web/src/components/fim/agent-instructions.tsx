@@ -44,7 +44,7 @@ export function AgentInstructions({
       <Button
         variant="ghost"
         size="sm"
-        className="-ml-2 text-zinc-400"
+        className="-ml-2 min-h-11 text-zinc-300"
         onClick={() => navigate(`#/painel/${code}`)}
       >
         <ArrowLeft className="size-4" /> Voltar ao painel
