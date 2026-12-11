@@ -92,8 +92,16 @@ export function Panel({ code }: { code: string }) {
   const [items, setItems] = useState<Item[]>([])
   const [current, setCurrent] = useState<Item | null>(null)
   const [ringing, setRinging] = useState(false)
-  const [soundMode, setSoundMode] = useState<SoundMode>("ding")
-  const [permission, setPermission] = useState<NotificationPermission>("default")
+  // Lido do localStorage no estado inicial: o modo salvo já vale no primeiro render,
+  // e não há setState síncrono dentro do efeito de mount.
+  const [soundMode, setSoundMode] = useState<SoundMode>(() => {
+    if (typeof window === "undefined") return "ding"
+    const saved = localStorage.getItem(SOUND_KEY)
+    return saved === "alarme" || saved === "mudo" ? saved : "ding"
+  })
+  const [permission, setPermission] = useState<NotificationPermission>(() =>
+    typeof Notification === "undefined" ? "default" : Notification.permission
+  )
   const [wakeLockOn, setWakeLockOn] = useState(false)
   const [testing, setTesting] = useState(false)
 
@@ -179,31 +187,30 @@ export function Panel({ code }: { code: string }) {
   )
 
   useEffect(() => {
+    let alive = true
     mountedAtRef.current = Date.now()
     seenKeysRef.current = new Set()
     seenSigsRef.current = new Map()
     engineRef.current = new AlarmEngine()
 
-    // modo de som salvo
-    try {
-      const saved = localStorage.getItem(SOUND_KEY) as SoundMode | null
-      if (saved && ["ding", "alarme", "mudo"].includes(saved)) {
-        setSoundMode(saved)
-        soundModeRef.current = saved
+    // modo de som: o estado já nasceu com o valor salvo; só o ref precisa dele
+    soundModeRef.current = soundMode
+
+    // histórico local entra de uma vez (um único setState), antes de qualquer fetch
+    setTimeout(() => {
+      try {
+        const savedLocally = JSON.parse(
+          localStorage.getItem(historyKey(code)) ?? "[]"
+        ) as Item[]
+        if (!Array.isArray(savedLocally) || !alive) return
+        const older = savedLocally.filter(
+          (it) => !isDup(it.key, `${it.title}||${it.message}`)
+        )
+        if (older.length) setItems((prev) => [...older, ...prev].slice(0, HISTORY_CAP))
+      } catch {
+        /* localStorage indisponível */
       }
-      const savedLocally = JSON.parse(
-        localStorage.getItem(historyKey(code)) ?? "[]"
-      ) as Item[]
-      if (Array.isArray(savedLocally)) {
-        for (const it of savedLocally) {
-          const sig = `${it.title}||${it.message}`
-          if (isDup(it.key, sig)) continue
-          setItems((prev) => [...prev, it])
-        }
-      }
-    } catch {
-      /* localStorage indisponível */
-    }
+    }, 0)
 
     // seed do servidor (mais antigo primeiro para o mais novo ficar no topo)
     fetch(`/api/history?code=${encodeURIComponent(code)}&limit=${SEED_LIMIT}`, {
@@ -303,11 +310,11 @@ export function Panel({ code }: { code: string }) {
     void poll()
     pollTimerRef.current = setInterval(poll, POLL_INTERVAL_MS)
 
-    if (typeof Notification !== "undefined") {
-      setPermission(Notification.permission)
-    }
+    // permissão de notificação: o estado já nasceu com o valor atual da API,
+    // e o clique em "ativar" é que muda a permissão dali em diante
 
     return () => {
+      alive = false
       cancelled = true
       esRef.current?.close()
       esRef.current = null

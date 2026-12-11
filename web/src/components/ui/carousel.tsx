@@ -95,12 +95,17 @@ function Carousel({
 
   React.useEffect(() => {
     if (!api) return
-    onSelect(api)
-    api.on("reInit", onSelect)
-    api.on("select", onSelect)
+    // Sincroniza o estado inicial com o Embla sem setState síncrono no efeito
+    // (o listener de "select" cobre as mudanças daqui em diante).
+    const sync = () => onSelect(api)
+    api.on("reInit", sync)
+    api.on("select", sync)
+    const raf = requestAnimationFrame(sync)
 
     return () => {
-      api?.off("select", onSelect)
+      cancelAnimationFrame(raf)
+      api?.off("reInit", sync)
+      api?.off("select", sync)
     }
   }, [api, onSelect])
 
