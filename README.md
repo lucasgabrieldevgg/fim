@@ -87,8 +87,8 @@ sem perder nada. O APK da versão 1.x (fork do ntfy) está na release
 | Campo | Obrigatório | Limite |
 |---|---|---|
 | `code` | sim | 4–64 caracteres (`a-z0-9-_`) |
-| `title` | não (padrão: "Tarefa concluída") | 80 caracteres |
-| `message` | não | 500 caracteres |
+| `title` | não (padrão: "Tarefa concluída") | 120 caracteres |
+| `message` | não | 1000 caracteres |
 
 Rate limit: 30 avisos por minuto por código. Resposta: `{ok, saved, relayed, warning}`.
 

@@ -39,6 +39,9 @@ durável, troque o provider do Prisma (Turso/Neon) — mudança pequena no `sche
 | `/api/history` | `GET`, `DELETE` | Histórico de avisos de um código. |
 | `/api/codes` | `POST`, `GET` | Registra/consulta um código (usado pela landing e pelo app Android). |
 
+Campos de `/api/notify`: `code` (obrigatório, 4–64 caracteres `a-z0-9-_`), `title`
+(120 caracteres) e `message` (1000 caracteres).
+
 ```bash
 curl -X POST https://fim-flax.vercel.app/api/notify \
   -H "Content-Type: application/json" \
@@ -48,9 +51,9 @@ curl -X POST https://fim-flax.vercel.app/api/notify \
 ## Estrutura
 
 ```
-src/app/                # rotas (App Router) + APIs          src/components/fim/  # landing, painel, instruções, como funciona
+src/app/                # rotas (App Router) + APIs      prisma/schema.prisma  # modelos Code e Notification
+src/components/fim/     # landing, painel, instruções, como funciona
 src/lib/fim-shared.ts   # regras compartilhadas (código, limites, instruções do agente)
-prisma/schema.prisma    # modelos Code e Notification
 public/                 # ícones e manifest do PWA
 ```
 
