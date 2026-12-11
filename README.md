@@ -144,6 +144,8 @@ fim/
 - O polimento de UI e código aplicou a skill [craftsmanship](https://github.com/lucasgabrieldevgg/theskill).
 - Este projeto já existiu em três repositórios (`fim`, `fim-app`, `fim-android`); todos foram
   fundidos aqui. O histórico completo está em [docs/RELEASES.md](docs/RELEASES.md).
+- O deploy da web foi feito pela Vercel CLI (`vercel deploy --prod` a partir da raiz do repo,
+  com Root Directory = `web`); o app Android é buildado pelo GitHub Actions a cada push.
 
 ## Licença
 
