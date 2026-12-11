@@ -204,7 +204,7 @@ export function Panel({ code }: { code: string }) {
         ) as Item[]
         if (!Array.isArray(savedLocally) || !alive) return
         const older = savedLocally.filter(
-          (it) => !isDup(it.key, `${it.title}||${it.message}`)
+          (it) => !isDup(it.key, `${it.title}||${it.message}`, it.at)
         )
         if (older.length) setItems((prev) => [...older, ...prev].slice(0, HISTORY_CAP))
       } catch {
@@ -492,21 +492,23 @@ export function Panel({ code }: { code: string }) {
             <div>
               <CardTitle className="text-sm font-medium text-zinc-400">Seu código</CardTitle>
               <div className="mt-1 flex items-center gap-2">
-                <code className="rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-lg text-emerald-400">
+                <code className="max-w-full break-all rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-lg text-emerald-300">
                   {code}
                 </code>
                 <CopyButton text={code} variant="ghost" aria-label="Copiar código" />
               </div>
             </div>
-            <div className="flex flex-col items-end gap-2">{statusBadge}</div>
+            <div className="flex flex-col items-end gap-2" role="status" aria-live="polite">{statusBadge}</div>
           </div>
         </CardHeader>
         <CardContent className="flex flex-wrap items-center gap-3 border-t border-zinc-800 pt-4">
           {permissionBtn}
-          <div className="flex items-center gap-2">
-            <Volume2 className="size-4 text-zinc-500" />
+          <div className="flex w-full items-center gap-2 sm:w-auto">
+            <label htmlFor="modo-som" className="flex items-center gap-2 text-sm text-zinc-300">
+              <Volume2 className="size-4 text-zinc-400" aria-hidden /> Som
+            </label>
             <Select value={soundMode} onValueChange={changeSound}>
-              <SelectTrigger className="w-[240px] border-zinc-700 bg-zinc-950" aria-label="Modo de som">
+              <SelectTrigger id="modo-som" className="min-h-11 w-full flex-1 border-zinc-700 bg-zinc-950 sm:w-[240px] sm:flex-none">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="border-zinc-800 bg-zinc-950">
@@ -518,16 +520,18 @@ export function Panel({ code }: { code: string }) {
               </SelectContent>
             </Select>
           </div>
-          <div className="flex items-center gap-2">
-            <MonitorSmartphone className="size-4 text-zinc-500" />
+          <div className="flex min-h-11 items-center gap-2">
+            <MonitorSmartphone className="size-4 text-zinc-400" aria-hidden />
             <Switch
+              id="tela-ligada"
               checked={wakeLockOn}
               onCheckedChange={(v) => setWakeLockOn(v)}
-              aria-label="Manter a tela ligada"
             />
-            <span className="text-sm text-zinc-400">Manter tela ligada</span>
+            <label htmlFor="tela-ligada" className="cursor-pointer text-sm text-zinc-300">
+              Manter tela ligada
+            </label>
           </div>
-          <Button onClick={sendTest} disabled={testing} className="ml-auto bg-emerald-600 hover:bg-emerald-500">
+          <Button onClick={sendTest} disabled={testing} className="min-h-11 w-full bg-emerald-600 hover:bg-emerald-500 sm:ml-auto sm:w-auto">
             {testing ? (
               <Loader2 className="size-4 motion-safe:animate-spin" />
             ) : (
@@ -551,17 +555,17 @@ export function Panel({ code }: { code: string }) {
             <BellRing className="size-4" /> Último aviso
           </CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent aria-live="polite">
           {current ? (
             <div className="space-y-2">
-              <h3 className="text-2xl font-bold tracking-tight text-zinc-50">
+              <h3 className="break-words text-2xl font-bold tracking-tight text-zinc-50">
                 {current.title}
               </h3>
               {current.message && (
-                <p className="text-zinc-300">{current.message}</p>
+                <p className="break-words text-zinc-200">{current.message}</p>
               )}
-              <p className="text-xs tabular-nums text-zinc-500">
-                {relativeTime(current.at)}
+              <p className="text-xs tabular-nums text-zinc-400">
+                <time dateTime={new Date(current.at).toISOString()}>{relativeTime(current.at)}</time>
               </p>
               {ringing && (
                 <Button
@@ -575,7 +579,7 @@ export function Panel({ code }: { code: string }) {
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-3 py-4 text-zinc-500">
+            <div className="flex items-start gap-3 py-4 text-zinc-400">
               <CircleDashed className="size-5" />
               <p>
                 Nenhum aviso ainda. Deixe esta aba aberta: quando seu agente terminar a
@@ -622,7 +626,7 @@ export function Panel({ code }: { code: string }) {
           {items.length > 0 && (
             <AlertDialog>
               <AlertDialogTrigger asChild>
-                <Button variant="ghost" size="sm" className="text-zinc-500 hover:text-red-400">
+                <Button variant="ghost" size="sm" className="min-h-11 text-zinc-400 hover:text-red-300">
                   <Trash2 className="size-4" /> Limpar
                 </Button>
               </AlertDialogTrigger>
@@ -646,7 +650,7 @@ export function Panel({ code }: { code: string }) {
         </CardHeader>
         <CardContent>
           {items.length === 0 ? (
-            <p className="py-4 text-sm text-zinc-500">
+            <p className="py-4 text-sm text-zinc-400">
               O histórico desta sessão aparece aqui, com os avisos mais recentes no topo.
             </p>
           ) : (
@@ -658,14 +662,17 @@ export function Panel({ code }: { code: string }) {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <p className="font-medium text-zinc-100">{it.title}</p>
+                      <p className="break-words font-medium text-zinc-100">{it.title}</p>
                       {it.message && (
-                        <p className="mt-0.5 text-sm text-zinc-400">{it.message}</p>
+                        <p className="mt-0.5 break-words text-sm text-zinc-300">{it.message}</p>
                       )}
                     </div>
-                    <span className="shrink-0 text-xs tabular-nums text-zinc-500">
+                    <time
+                      dateTime={new Date(it.at).toISOString()}
+                      className="shrink-0 text-xs tabular-nums text-zinc-400"
+                    >
                       {relativeTime(it.at)}
-                    </span>
+                    </time>
                   </div>
                 </li>
               ))}
@@ -674,10 +681,10 @@ export function Panel({ code }: { code: string }) {
         </CardContent>
       </Card>
 
-      <p className="text-center text-xs text-zinc-500">
+      <p className="text-center text-xs text-zinc-400">
         Dica: gere um código novo em{' '}
         <button
-          className="underline hover:text-zinc-400"
+          className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-zinc-200"
           onClick={() => {
             try {
               navigator.clipboard.writeText(generateCode())

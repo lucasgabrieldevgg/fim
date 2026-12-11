@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { BellRing, CircleHelp } from "lucide-react"
+import { CircleHelp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { useHashRoute } from "@/hooks/use-hash-route"
@@ -27,17 +27,27 @@ export default function Home() {
   }, [route, navigate])
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
+      <a
+        href="#conteudo"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-600 focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+      >
+        Pular para o conteúdo
+      </a>
       <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-3">
           <button
             onClick={() => navigate("#/")}
-            className="flex items-center gap-2"
+            className="flex min-h-11 items-center gap-2 rounded-md px-1"
             aria-label="Ir para o início"
           >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-600">
-              <BellRing className="size-4.5 text-white" />
-            </span>
+            <img
+              src="/icon-512.png"
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 rounded-lg"
+            />
             <span className="text-lg font-extrabold tracking-tight">
               Fim<span className="text-emerald-400">!</span>
             </span>
@@ -47,7 +57,8 @@ export default function Home() {
               variant="ghost"
               size="sm"
               onClick={() => navigate("#/")}
-              className="text-zinc-400 hover:text-zinc-100"
+              aria-current={route.view === "inicio" ? "page" : undefined}
+              className="min-h-11 text-zinc-300 hover:text-zinc-100"
             >
               Início
             </Button>
@@ -55,7 +66,8 @@ export default function Home() {
               variant="ghost"
               size="sm"
               onClick={() => navigate("#/como-funciona")}
-              className="text-zinc-400 hover:text-zinc-100"
+              aria-current={route.view === "como-funciona" ? "page" : undefined}
+              className="min-h-11 text-zinc-300 hover:text-zinc-100"
             >
               <CircleHelp className="size-4" /> Como funciona
             </Button>
@@ -63,7 +75,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="conteudo" className="flex-1">
         {route.view === "inicio" && <Landing navigate={navigate} />}
         {route.view === "painel" && isValidCode(route.code) && <Panel code={route.code} />}
         {route.view === "agente" && isValidCode(route.code) && (
@@ -73,7 +85,7 @@ export default function Home() {
       </main>
 
       <footer className="mt-auto border-t border-zinc-800/80 bg-zinc-950 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-zinc-500 sm:flex-row">
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-zinc-400 sm:flex-row">
           <p>
             Fim! — avisos de conclusão para agentes de IA. Push via{" "}
             <a
