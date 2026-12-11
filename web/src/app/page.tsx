@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
-import { BellRing, CircleHelp } from "lucide-react"
+import { CircleHelp } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Toaster } from "@/components/ui/sonner"
 import { useHashRoute } from "@/hooks/use-hash-route"
@@ -41,9 +41,13 @@ export default function Home() {
             className="flex min-h-11 items-center gap-2 rounded-md px-1"
             aria-label="Ir para o início"
           >
-            <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-600">
-              <BellRing className="size-4.5 text-white" />
-            </span>
+            <img
+              src="/icon-512.png"
+              alt=""
+              width={32}
+              height={32}
+              className="size-8 rounded-lg"
+            />
             <span className="text-lg font-extrabold tracking-tight">
               Fim<span className="text-emerald-400">!</span>
             </span>
