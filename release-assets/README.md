@@ -1,1 +1,22 @@
-IyBgcmVsZWFzZS1hc3NldHMvYCDigJQgbyBBUEsgZGUgY2FkYSB2ZXJzw6NvLCB2ZXJzaW9uYWRvIGNvbSBvIGPDs2RpZ28KCkNhZGEgcGFzdGEgw6kgdW1hIHRhZyBkZXN0ZSByZXBvc2l0w7NyaW8gZSBndWFyZGEgbyBgZmltLmFwa2AgZXhhdGFtZW50ZSBjb21vIHB1YmxpY2FkbyBuYQpyZWxlYXNlLiBPcyBoYXNoZXMgZXN0w6NvIGVtIGBTSEEyNTZTVU1TYCDigJQgY29tcGFyZSBhbnRlcyBkZSBpbnN0YWxhcjoKCmBgYGJhc2gKc2hhMjU2c3VtIC1jIFNIQTI1NlNVTVMKYGBgCgpUb2RvcyBmb3JhbSBhc3NpbmFkb3MgY29tIG8gbWVzbW8gY2VydGlmaWNhZG8sIGVudMOjbyBhIGF0dWFsaXphw6fDo28gaW5zdGFsYSBwb3IgY2ltYSBzZW0KcGVyZGVyIG5hZGEuIEEgdmVyc8OjbyAxLnggw6kgbyBmb3JrIGRvIG50ZnkgKHZlciBbYC4uL2FuZHJvaWQtbnRmeS1mb3JrL2BdKC4uL2FuZHJvaWQtbnRmeS1mb3JrKSkuCgo+IFBvciBxdWUgdmVyc2lvbmFyIDI0IE1CIGRlIEFQSz8gUG9ycXVlIG8gQVBLICoqw6kqKiBvIHByb2R1dG8gbm8gQW5kcm9pZDogdmVyc2lvbmFkbyBjb20gbwo+IGPDs2RpZ28sIGVsZSBudW5jYSBzb21lIHBvciBjYXVzYSBkYSByZXRlbsOnw6NvIGRlIGFydGVmYXRvcywgZSBjYWRhIHRhZyBmaWNhIGxpZ2FkYSDDoCBidWlsZAo+IHF1ZSBnZXJvdSBvIGJpbsOhcmlvLgoKfCBWZXJzw6NvIHwgT3JpZ2VtIHwgVGFtYW5obyB8CnwtLS18LS0tfC0tLXwKfCBgdjIuMC4wYCB8IGFudGlnbyByZXBvc2l0w7NyaW8gYGZpbS1hcHBgIHwgNCw5IE1CIHwKfCBgdjIuMS4wYCB8IGFudGlnbyByZXBvc2l0w7NyaW8gYGZpbS1hcHBgIHwgNCw5IE1CIHwKfCBgdjIuMS4xYCB8IGFudGlnbyByZXBvc2l0w7NyaW8gYGZpbS1hcHBgIHwgNCw5IE1CIHwKfCBgdjEuMjUuMi1maW0uMWAgfCBhbnRpZ28gcmVwb3NpdMOzcmlvIGBmaW0tYW5kcm9pZGAgKGZvcmsgZG8gbnRmeSkgfCA4LDggTUIgfAo=
+# `release-assets/` — o APK de cada versão, versionado com o código
+
+Cada pasta é uma tag deste repositório e guarda o `fim.apk` exatamente como publicado na
+release. Os hashes estão em `SHA256SUMS` — compare antes de instalar:
+
+```bash
+sha256sum -c SHA256SUMS
+```
+
+Todos foram assinados com o mesmo certificado, então a atualização instala por cima sem
+perder nada. A versão 1.x é o fork do ntfy (ver [`../android-ntfy-fork/`](../android-ntfy-fork)).
+
+> Por que versionar 24 MB de APK? Porque o APK **é** o produto no Android: versionado com o
+> código, ele nunca some por causa da retenção de artefatos, e cada tag fica ligada à build
+> que gerou o binário.
+
+| Versão | Origem | Tamanho |
+|---|---|---|
+| `v2.0.0` | antigo repositório `fim-app` | 4,9 MB |
+| `v2.1.0` | antigo repositório `fim-app` | 4,9 MB |
+| `v2.1.1` | antigo repositório `fim-app` | 4,9 MB |
+| `v1.25.2-fim.1` | antigo repositório `fim-android` (fork do ntfy) | 8,8 MB |
