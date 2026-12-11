@@ -1,72 +1,88 @@
-# Fim! 🔔
+<div align="center">
 
-Seu agente de IA terminou a tarefa? Você fica sabendo — com notificação, título customizado e até alarme.
+<img src="web/public/icon-192.png" alt="Ícone do Fim!" width="96" height="96" />
 
-O **Fim!** resolve um problema simples de quem usa agentes de IA: você manda o agente trabalhar e fica olhando a tela esperando. Com o Fim!, a **última ação** do agente antes de encerrar é uma requisição REST para o seu código — e você recebe um aviso no painel aberto no navegador e, opcionalmente, um push no celular via [ntfy](https://ntfy.sh) (app gratuito no [Play Store](https://play.google.com/store/apps/details?id=io.heckel.ntfy), F-Droid ou APK do GitHub).
+# Fim!
+
+**Seu agente de IA terminou. Você fica sabendo na hora.**
+
+Painel web + app Android + API REST, num app só. Sem cadastro, sem login, sem rastreamento.
+
+[![Site](https://img.shields.io/badge/site-fim--flax.vercel.app-16A34A?logo=vercel&logoColor=white)](https://fim-flax.vercel.app)
+[![Release](https://img.shields.io/github/v/release/lucasgabrieldevgg/fim?label=release&color=16A34A&logo=android&logoColor=white)](https://github.com/lucasgabrieldevgg/fim/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lucasgabrieldevgg/fim/fim.apk?label=downloads%20fim.apk&color=16A34A)](https://github.com/lucasgabrieldevgg/fim/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/lucasgabrieldevgg/fim/android.yml?branch=main&label=android&color=16A34A)](https://github.com/lucasgabrieldevgg/fim/actions/workflows/android.yml)
+[![License](https://img.shields.io/badge/license-MIT-16A34A)](LICENSE)
+[![Next.js](https://img.shields.io/badge/Next.js-16-16A34A?logo=nextdotjs&logoColor=white)](web)
+[![Android](https://img.shields.io/badge/Android-8.0%2B%20%C2%B7%20~5%20MB-16A34A?logo=android&logoColor=white)](android)
+
+[**Abrir o app**](https://fim-flax.vercel.app) · [**Baixar o APK**](https://github.com/lucasgabrieldevgg/fim/releases/latest) · [**Como funciona**](https://fim-flax.vercel.app/#/como-funciona)
+
+</div>
+
+---
+
+## O problema
+
+Você manda o agente de IA trabalhar — build, refactor, pesquisa, relatório — e fica
+olhando a tela esperando. O **Fim!** resolve uma coisa só, e resolve bem: a **última ação**
+do agente antes de encerrar é uma requisição REST, e você recebe o aviso na hora, no
+navegador e no celular, com o título que a própria IA escolher.
+
+```bash
+curl -s -X POST https://fim-flax.vercel.app/api/notify \
+  -H "Content-Type: application/json" \
+  -d '{"code":"fim-k7mq92xb4p8n","title":"Build pronto ✅","message":"Testes 128/128. Deploy feito."}'
+```
+
+## O que é o app
+
+| | O que faz | Onde |
+|---|---|---|
+| 🌐 **Painel web** | Landing, painel ao vivo (SSE + polling), alarme opcional, histórico, instruções prontas para colar no agente, PWA instalável — e a API REST. | [`web/`](web) · [fim-flax.vercel.app](https://fim-flax.vercel.app) |
+| 📱 **App Android** | Cria o código dentro do app, escuta o canal em tempo real e avisa como notificação — **com o app fechado e a tela apagada**. ~5 MB, sem Google services. | [`android/`](android) · [APK](https://github.com/lucasgabrieldevgg/fim/releases/latest) |
+| 🔁 **Fork do ntfy (1.x)** | A versão 1.x do app era um fork do ntfy-android (Apache 2.0). Mantido por créditos e para quem usa. | [`android-ntfy-fork/`](android-ntfy-fork) |
 
 ## Como funciona
 
 ```
-Agente de IA ──POST /api/notify──► Fim! (servidor)
+Agente de IA ──POST /api/notify──► Fim! (Next.js na Vercel)
                                     │
-                                    ├─► salva no histórico (SQLite/Prisma)
-                                    └─► repassa para o ntfy.sh
-                                              │
-              ┌───────────────────────────────┤
-              ▼                               ▼
-   Painel web (aba aberta)           App ntfy no celular
-   SSE em tempo real + polling       push notification
-   notificação do sistema + alarme   (o "APK" pronto e gratuito)
+                                    ├─► histórico (Prisma/SQLite, melhor esforço)
+                                    ├─► SSE ao vivo para o painel aberto
+                                    └─► relay ─► ntfy.sh (WebSocket)
+                                                     │
+                          ┌──────────────────────────┴──────────────────────────┐
+                          ▼                                                     ▼
+              Painel web (aba aberta)                              App Fim! no celular
+              notificação do sistema + alarme                      push, com app fechado
 ```
 
-1. Você abre o Fim! e gera (ou digita) um código, ex.: `fim-minhatarefa42`
-2. Cola as instruções prontas (página `#/agente/<código>`) no agente de IA
-3. O agente trabalha; quando termina, envia o POST com título e mensagem
-4. O painel avisa na hora: notificação do sistema, título da aba piscando e alarme (se você ativou)
+O **código do canal** (ex.: `fim-k7mq92xb4p8n`) é o nome do tópico e a sua chave: quem
+não o tem não recebe nada.
 
-As instruções também ensinam o agente a enviar **direto** para o ntfy.sh, sem passar pelo servidor — útil se o agente não tiver acesso à sua instância.
+## Começar em 3 passos
 
-## Rodando localmente
+1. **Gere um código** no [app web](https://fim-flax.vercel.app) (ou toque em *Criar um código agora* no app Android).
+2. **Cole as instruções** da página `#/agente/<seu-código>` nas regras do seu agente (Claude, Cursor, qualquer agente com acesso a REST).
+3. **Fique de olho:** deixe o painel aberto e/ou instale o APK. A IA termina, você é avisado.
 
-```bash
-bun install        # ou npm install
-bun run db:push    # cria o banco SQLite
-bun run dev        # http://localhost:3000
-```
+## Instalar o app Android
 
-## Deploy
+1. Baixe o **`fim.apk`** na [última release](https://github.com/lucasgabrieldevgg/fim/releases/latest).
+2. Instale (fora da Play Store, o Android pede para liberar "fontes desconhecidas").
+3. Toque em **Criar um código agora** → **Começar a escutar**.
 
-### Vercel (recomendado)
+Todas as versões foram assinadas com o mesmo certificado, então atualizar instala por cima
+sem perder nada. O APK da versão 1.x (fork do ntfy) está na release
+[`v1.25.2-fim.1`](https://github.com/lucasgabrieldevgg/fim/releases/tag/v1.25.2-fim.1).
 
-A Vercel roda a aplicação inteira — API, relay para o ntfy.sh e o painel.
+> ⚠️ **Play Protect:** qualquer APK fora da Play Store pode aparecer como "desconhecido" ou
+> "nocivo". É falso positivo. O Fim! não coleta nada: só escuta o seu código no ntfy.sh.
 
-1. Suba o repo para o GitHub (já publicado em <https://github.com/lucasgabrieldevgg/fim>):
+## API
 
-```bash
-git remote add origin https://github.com/lucasgabrieldevgg/fim.git
-git push -u origin main
-```
-
-2. Na [vercel.com](https://vercel.com): **Add New → Project → importe o repo**. O Next.js é detectado automaticamente; não precisa mexer no build.
-3. Em **Environment Variables**, adicione:
-
-```
-DATABASE_URL=file:/tmp/fim.db
-```
-
-> **Nota honesta sobre o banco:** o disco do Vercel serverless é efêmero. O histórico salvo no banco dura só enquanto a instância estiver quente — o painel mantém uma cópia no `localStorage`, e o aviso em tempo real (SSE + push ntfy) **não depende do banco**. Se quiser histórico persistente de verdade, o caminho é trocar o provider do Prisma para [Turso](https://turso.tech) (LibSQL, free tier) — mudança pequena no `schema.prisma`.
-
-### GitHub Pages (não recomendado para esta versão)
-
-O GitHub Pages só serve arquivos estáticos — ele **não executa a API** `/api/notify`, que é o cérebro do fluxo (validação, rate limit, histórico e relay). Publicar lá exigiria a variante "modo zero-backend", em que o agente fala direto com o ntfy.sh e o painel vive só de SSE + localStorage. É possível, mas abre mão do histórico centralizado e do rate limit. Para a experiência completa, Vercel.
-
-## API (o que o agente chama)
-
-```bash
-curl -X POST https://SEU-DEPLOY.vercel.app/api/notify \
-  -H "Content-Type: application/json" \
-  -d '{"code": "fim-minhatarefa42", "title": "Build pronto ✅", "message": "Testes passaram: 128/128."}'
-```
+`POST /api/notify` — o que o agente chama.
 
 | Campo | Obrigatório | Limite |
 |---|---|---|
@@ -74,18 +90,61 @@ curl -X POST https://SEU-DEPLOY.vercel.app/api/notify \
 | `title` | não (padrão: "Tarefa concluída") | 80 caracteres |
 | `message` | não | 500 caracteres |
 
-Rate limit: 30 avisos por minuto por código. Resposta: `{ok, saved, relayed, warning}` — o aviso conta como entregue se ficou no histórico **ou** se o relay para o ntfy deu certo.
+Rate limit: 30 avisos por minuto por código. Resposta: `{ok, saved, relayed, warning}`.
 
-## Instalar no celular
+Outros endpoints: `GET|DELETE /api/history?code=…&limit=…`, `POST|GET /api/codes`.
 
-- **Fim! Android 2.1 (app próprio)**: baixe em [GitHub Releases](https://github.com/lucasgabrieldevgg/fim-app/releases/latest) — app enxuto feito para o Fim! (~5 MB, sem Google services): dá até para **criar o código dentro do app** (com botão copiar), escutar e avisar na hora. ⚠️ O Google Play Protect pode avisar que o app é "nocivo" — **falso positivo** comum em APKs fora da Play Store; toque em "Instalar mesmo assim" e, se quiser, peça pro seu agente de IA [auditar o código aberto](https://github.com/lucasgabrieldevgg/fim-app). Código-fonte: [lucasgabrieldevgg/fim-app](https://github.com/lucasgabrieldevgg/fim-app). (A versão 1.x — fork do app ntfy — segue disponível em [fim-android](https://github.com/lucasgabrieldevgg/fim-android).)
-- **App ntfy oficial** (alternativa): Play Store, F-Droid ou APK do [repositório ntfy](https://github.com/binwiederhier/ntfy-android/releases) — inscreva-se no tópico do seu código e receba o push.
-- **PWA**: abra o painel no navegador do celular e use "Adicionar à tela inicial".
+## Rodar localmente
 
-## Stack
+**Painel web** (Next.js 16, Node 20+ ou Bun):
 
-Next.js 16 (App Router) · TypeScript · Tailwind · shadcn/ui · Prisma + SQLite · ntfy.sh · Web Audio API · SSE
+```bash
+cd web
+npm install            # ou bun install
+npm run db:push        # cria o banco SQLite
+npm run dev            # http://localhost:3000
+```
+
+Para deploy na Vercel, importe o repo e use **Root Directory = `web`**; a única variável é
+`DATABASE_URL=file:/tmp/fim.db` (o disco é efêmero — o aviso ao vivo não depende do banco;
+para histórico duradouro, troque o Prisma por Turso/Neon).
+
+**App Android** (JDK 17+, Android SDK 36):
+
+```bash
+cd android
+./gradlew assembleRelease   # APK em app/build/outputs/apk/release/
+```
+
+## Estrutura do repositório
+
+```
+fim/
+├── web/                  # painel + API (Next.js 16, TypeScript, Tailwind, shadcn/ui, Prisma)
+├── android/              # app Android nativo (Java, WebSocket no ntfy, FGS) — buildado no CI
+├── android-ntfy-fork/    # fork do ntfy-android 1.25.2 usado na versão 1.x (Apache 2.0)
+├── release-assets/       # APK de cada versão, versionado junto com o código
+├── docs/
+│   ├── COMO-FUNCIONA.md
+│   └── RELEASES.md       # histórico de versões e de onde cada uma veio
+└── .github/workflows/    # build do APK a cada push e publicação automática nas releases
+```
+
+## Segurança
+
+- O código é a chave do canal: trate como senha e use os códigos gerados automaticamente.
+- Sem login, sem conta, sem analytics: o banco guarda apenas código, título, mensagem e data.
+- Entrada sanitizada, rate limit por código e relay do ntfy com timeout e degradação graciosa.
 
 ## Créditos
 
-O polimento de UI e código deste projeto aplicou a skill [craftsmanship](https://github.com/lucasgabrieldevgg/theskill) (anti vibe-coding + design), que por sua vez sintetiza material de projetos como [impeccable](https://github.com/pbakaus/impeccable) (Apache 2.0) e [stop-slop](https://github.com/hardikpandya/stop-slop), mantendo as licenças upstream.
+- **ntfy / ntfy-android** — [Philipp C. Heckel (binwiederhier)](https://github.com/binwiederhier),
+  Apache 2.0. O push em tempo real roda sobre a infra pública do [ntfy.sh](https://ntfy.sh);
+  considere [apadrinhar o projeto](https://github.com/sponsors/binwiederhier).
+- O polimento de UI e código aplicou a skill [craftsmanship](https://github.com/lucasgabrieldevgg/theskill).
+- Este projeto já existiu em três repositórios (`fim`, `fim-app`, `fim-android`); todos foram
+  fundidos aqui. O histórico completo está em [docs/RELEASES.md](docs/RELEASES.md).
+
+## Licença
+
+[MIT](LICENSE) · `android-ntfy-fork/` sob Apache 2.0.
