@@ -1,13 +1,18 @@
-<!-- Fim! fork: monochrome (themed) icon — exclamation glyph, replaces the ntfy terminal. -->
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fim! fork: ícone monocromático (themed) — o check da marca, sem cores,
+     para o launcher aplicar a cor do tema (Material You). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-  <path
-      android:pathData="M54,28 C50.7,28 48,30.7 48,34 L48,56 C48,59.3 50.7,62 54,62 C57.3,62 60,59.3 60,56 L60,34 C60,30.7 57.3,28 54,28 Z"
-      android:fillColor="#FFFFFFFF"/>
-  <path
-      android:pathData="M54,66.5 C49.6,66.5 46,70.1 46,74.5 C46,78.9 49.6,82.5 54,82.5 C58.4,82.5 62,78.9 62,74.5 C62,70.1 58.4,66.5 54,66.5 Z"
-      android:fillColor="#FFFFFFFF"/>
+    <path
+        android:pathData="M23.6,58.2 L44.7,79.3 L84.4,30.4"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="13.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M84.4,84.4 m-7.6,0 a7.6,7.6 0 1,0 15.2,0 a7.6,7.6 0 1,0 -15.2,0"
+        android:fillColor="#FFFFFFFF" />
 </vector>

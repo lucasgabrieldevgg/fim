@@ -30,8 +30,13 @@ export const metadata: Metadata = {
   authors: [{ name: "Fim!" }],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/logo.svg",
-    apple: "/icon-192.png",
+    // Mesma arte (logo.svg) em todos os tamanhos: PNGs gerados a partir dele.
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/apple-icon-180.png", sizes: "180x180", type: "image/png", rel: "apple-touch-icon" },
+    ],
   },
   openGraph: {
     title: "Fim! — seu agente de IA terminou, você fica sabendo na hora",
@@ -39,7 +44,7 @@ export const metadata: Metadata = {
       "Notificação e alarme quando o agente de IA termina a tarefa. Basta uma requisição REST.",
     siteName: "Fim!",
     type: "website",
-    images: ["/icon-512.png"],
+    images: [{ url: "/og-image.png", width: 1200, height: 1200, alt: "Fim! — check da marca" }],
   },
 };
 
