@@ -11,8 +11,8 @@ android {
         targetSdk 36
         // 7.0.0 saiu assinada com a chave de debug; quem já instalou precisa de um código
         // maior para receber a troca de signatário. 7.0.1 é a primeira com a chave do app.
-        versionCode 70001
-        versionName "7.0.1"
+        versionCode 70002
+        versionName "7.0.2"
     }
 
     // A assinatura vem sempre do CI (keystore nos secrets). Sem secrets — builds locais,
