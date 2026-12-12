@@ -140,7 +140,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
             <Sparkles className="size-3.5" />
             Gratuito • sem cadastro • push via ntfy.sh
           </Badge>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] tracking-tight text-zinc-50 sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] tracking-tight text-zinc-50 sm:text-6xl lg:text-[4.35rem]">
             <span className="fim-line"><span>Seu agente</span></span>
             <span className="fim-line fim-line-2"><span>de IA <span className="text-emerald-400">terminou.</span></span></span>
             <span className="fim-line fim-line-3"><span>Você fica sabendo na hora.</span></span>
