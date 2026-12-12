@@ -131,18 +131,19 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
   return (
     <div ref={rootRef} className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
       {/* Hero — assimétrico: headline em linhas + o aviso encenado */}
-      <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_.88fr]">
+      <div className="fim-hero grid items-center gap-10 lg:grid-cols-[1.12fr_.88fr]">
         <div>
           <Badge
             variant="outline"
             className="fim-rise gap-1.5 border-emerald-800 bg-emerald-950/40 text-emerald-400"
           >
+            <span className="fim-live-dot" aria-hidden="true" />
             <Sparkles className="size-3.5" />
             Gratuito • sem cadastro • push via ntfy.sh
           </Badge>
           <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] tracking-tight text-zinc-50 sm:text-6xl lg:text-[4.35rem]">
             <span className="fim-line"><span>Seu agente</span></span>
-            <span className="fim-line fim-line-2"><span>de IA <span className="text-emerald-400">terminou.</span></span></span>
+            <span className="fim-line fim-line-2"><span>de IA <span className="fim-done text-emerald-400">terminou.</span></span></span>
             <span className="fim-line fim-line-3"><span>Você fica sabendo na hora.</span></span>
           </h1>
           <p className="fim-hero-sub mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-zinc-400">
