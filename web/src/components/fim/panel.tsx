@@ -453,20 +453,20 @@ export function Panel({ code }: { code: string }) {
               <CopyButton text={code} aria-label="Copiar código" />
             </div>
           </div>
-          <p role="status" aria-live="polite" className="shrink-0">
+          <p role="status" aria-live="polite" className="min-w-0 max-w-full">
             {status === "tempo-real" ? (
-              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mata-3 px-4 py-2 text-base font-bold text-verde-claro">
-                <span aria-hidden className="fim-pulso size-3 rounded-full bg-verde" />
+              <span className="flex min-h-11 max-w-full items-center gap-2.5 rounded-3xl bg-mata-3 px-4 py-2 text-base font-bold leading-snug sm:rounded-full text-verde-claro">
+                <span aria-hidden className="fim-pulso size-3 shrink-0 rounded-full bg-verde" />
                 Tempo real
               </span>
             ) : status === "alternativo" ? (
-              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mata-3 px-4 py-2 text-base font-bold text-alerta">
-                <RadioTower className="size-5" aria-hidden />
+              <span className="flex min-h-11 max-w-full items-center gap-2.5 rounded-3xl bg-mata-3 px-4 py-2 text-base font-bold leading-snug sm:rounded-full text-alerta">
+                <RadioTower className="size-5 shrink-0" aria-hidden />
                 Modo alternativo (verificando a cada 5 s)
               </span>
             ) : (
-              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mata-3 px-4 py-2 text-base font-bold text-nevoa">
-                <Loader2 className="size-5 motion-safe:animate-spin" aria-hidden />
+              <span className="flex min-h-11 max-w-full items-center gap-2.5 rounded-3xl bg-mata-3 px-4 py-2 text-base font-bold leading-snug sm:rounded-full text-nevoa">
+                <Loader2 className="size-5 shrink-0 motion-safe:animate-spin" aria-hidden />
                 Conectando...
               </span>
             )}
