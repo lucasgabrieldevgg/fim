@@ -531,7 +531,7 @@ export function Panel({ code }: { code: string }) {
               Manter tela ligada
             </label>
           </div>
-          <Button onClick={sendTest} disabled={testing} className="min-h-11 w-full bg-emerald-600 hover:bg-emerald-500 sm:ml-auto sm:w-auto">
+          <Button onClick={sendTest} disabled={testing} className="min-h-11 w-full bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 sm:ml-auto sm:w-auto">
             {testing ? (
               <Loader2 className="size-4 motion-safe:animate-spin" />
             ) : (
@@ -564,7 +564,7 @@ export function Panel({ code }: { code: string }) {
               {current.message && (
                 <p className="break-words text-zinc-200">{current.message}</p>
               )}
-              <p className="text-xs tabular-nums text-zinc-400">
+              <p className="text-[13px] tabular-nums text-zinc-400">
                 <time dateTime={new Date(current.at).toISOString()}>{relativeTime(current.at)}</time>
               </p>
               {ringing && (
@@ -604,7 +604,7 @@ export function Panel({ code }: { code: string }) {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-wrap gap-3">
-          <CopyButton text={instructions} label="Copiar instruções completas" variant="default" className="bg-emerald-600 hover:bg-emerald-500" />
+          <CopyButton text={instructions} label="Copiar instruções completas" variant="default" className="bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400" />
           <Button
             variant="outline"
             className="border-emerald-800 text-emerald-300"
@@ -640,7 +640,7 @@ export function Panel({ code }: { code: string }) {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel className="border-zinc-800">Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={clearHistory} className="bg-red-600 hover:bg-red-500">
+                  <AlertDialogAction onClick={clearHistory} className="bg-red-600 hover:bg-red-700">
                     Limpar
                   </AlertDialogAction>
                 </AlertDialogFooter>

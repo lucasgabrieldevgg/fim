@@ -149,7 +149,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
               )}
               <Button
                 onClick={() => openPanel(code.trim())}
-                className="h-11 flex-1 bg-emerald-600 hover:bg-emerald-500 sm:flex-none"
+                className="h-11 flex-1 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 sm:flex-none"
               >
                 Abrir painel <ArrowRight className="size-4" />
               </Button>
@@ -166,12 +166,12 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
           )}
           {recent.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 pt-1">
-              <span className="text-xs text-zinc-400">Seus canais recentes:</span>
+              <span className="text-[13px] text-zinc-400">Seus canais recentes:</span>
               {recent.map((c) => (
                 <button
                   key={c}
                   onClick={() => openPanel(c)}
-                  className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 bg-zinc-950 px-4 font-mono text-sm text-emerald-300 transition-colors hover:border-emerald-500"
+                  className="inline-flex min-h-11 items-center rounded-full border border-zinc-700 bg-zinc-950 px-4 font-mono text-sm text-emerald-300 transition-[border-color,background-color,transform] duration-150 hover:border-emerald-500 hover:bg-emerald-950/40 active:scale-[0.98]"
                 >
                   {c}
                 </button>
@@ -188,7 +188,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
             1
           </span>
           <h3 className="text-lg font-semibold text-zinc-100">Abra o painel</h3>
-          <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-zinc-400">
             Gere seu código e deixe a aba do painel aberta. Ative as notificações do
             sistema e escolha entre o ding curto e o alarme contínuo. Pode fechar os
             olhos que a gente grita por você.
@@ -199,7 +199,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
             2
           </span>
           <h3 className="text-lg font-semibold text-zinc-100">Configure o agente</h3>
-          <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-zinc-400">
             Copie as instruções prontas e cole nas regras do seu agente (Claude, Cursor,
             etc.). Elas mandam a IA enviar um POST REST simples como última ação da
             tarefa, com o título que ela quiser.
@@ -210,7 +210,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
             3
           </span>
           <h3 className="text-lg font-semibold text-zinc-100">Receba o aviso</h3>
-          <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+          <p className="mt-1 max-w-[62ch] text-sm leading-relaxed text-zinc-400">
             A IA termina, a requisição sai, o painel notifica na hora e toca o alarme (se
             ativado). Com o app ntfy no celular, você recebe push mesmo longe do
             computador.

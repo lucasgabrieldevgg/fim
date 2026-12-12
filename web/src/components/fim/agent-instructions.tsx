@@ -67,7 +67,7 @@ export function AgentInstructions({
             label="Copiar instruções completas"
             size="lg"
             variant="default"
-            className="bg-emerald-600 hover:bg-emerald-500"
+            className="bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400"
           />
           <CopyButton
             text={`${origin}/#/agente/${code}`}

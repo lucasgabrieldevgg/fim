@@ -30,7 +30,7 @@ export default function Home() {
     <div className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-600 focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-500 focus:px-4 focus:py-2.5 focus:font-semibold focus:text-zinc-950"
       >
         Pular para o conteúdo
       </a>
@@ -85,7 +85,7 @@ export default function Home() {
       </main>
 
       <footer className="mt-auto border-t border-zinc-800/80 bg-zinc-950 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-zinc-400 sm:flex-row">
+        <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-2 px-4 py-4 text-[13px] leading-relaxed text-zinc-400 sm:flex-row">
           <p>
             Fim! — avisos de conclusão para agentes de IA. Push via{" "}
             <a
