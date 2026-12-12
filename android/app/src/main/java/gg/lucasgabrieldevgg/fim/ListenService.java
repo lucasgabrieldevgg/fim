@@ -257,6 +257,7 @@ public class ListenService extends Service {
         String titulo = item.title.isEmpty() ? "🏁 Fim!" : item.title;
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CH_AVISOS)
                 .setSmallIcon(R.drawable.ic_stat_fim)
+                .setColor(getColor(R.color.verde_claro)) // check da marca (verde) na notificação
                 .setContentTitle(titulo)
                 .setContentText(item.message)
                 .setStyle(new NotificationCompat.BigTextStyle().bigText(item.message))
