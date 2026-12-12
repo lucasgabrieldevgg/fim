@@ -79,9 +79,10 @@ repositório, nunca no git), então atualizar instala por cima sem perder nada.
 - Da [`v1.25.2-fim.1`](https://github.com/lucasgabrieldevgg/fim/releases/tag/v1.25.2-fim.1)
   (fork do ntfy) até a [`v7.0.0`](https://github.com/lucasgabrieldevgg/fim/releases/tag/v7.0.0):
   mesmo certificado, um instalava sobre o outro.
-- A `v7.0.0` saiu assinada com a chave de debug do CI (erro de build); quem já a instalou
-  precisa **desinstalar** uma vez para entrar na [`v7.0.1`](https://github.com/lucasgabrieldevgg/fim/releases/tag/v7.0.1)
-  em diante, que é assinada com o certificado do app. Dali em diante, só atualizar por cima.
+- A `v7.0.0` saiu assinada com a chave de debug do CI (erro de build). Quem tem a 2.x (ou
+  anterior) instala a [`v7.0.1`](https://github.com/lucasgabrieldevgg/fim/releases/tag/v7.0.1)
+  por cima, normal; quem chegou a instalar a 7.0.0 precisa **desinstalar** uma vez, porque ela
+  usava outra chave. Da 7.0.1 em diante, só atualizar por cima.
 
 > ⚠️ **Play Protect:** qualquer APK fora da Play Store pode aparecer como "desconhecido" ou
 > "nocivo". É falso positivo. O Fim! não coleta nada: só escuta o seu código no ntfy.sh.
