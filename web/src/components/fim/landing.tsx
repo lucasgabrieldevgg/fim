@@ -240,7 +240,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
       <div className="mt-8 text-center">
         <Button
           variant="link"
-          className="text-emerald-400"
+          className="h-auto min-h-11 whitespace-normal px-2 text-center text-emerald-400"
           onClick={() => navigate("#/como-funciona")}
         >
           Ver como funciona em detalhes (celular, APK, deploy) <ArrowRight className="size-4" />
