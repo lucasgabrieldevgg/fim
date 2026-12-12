@@ -118,8 +118,6 @@
                         android:text="@string/btn_comecar"
                         android:textSize="16sp"
                         app:cornerRadius="28dp"
-                        app:insetBottom="0dp"
-                        app:insetTop="0dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_criar"
@@ -131,8 +129,6 @@
                         android:textSize="15sp"
                         app:cornerRadius="26dp"
                         app:icon="@drawable/ic_add"
-                        app:insetBottom="0dp"
-                        app:insetTop="0dp" />
 
                     <!-- Código criado dentro do app -->
                     <com.google.android.material.card.MaterialCardView
@@ -193,8 +189,6 @@
                                     android:text="@string/btn_copiar"
                                     app:cornerRadius="24dp"
                                     app:icon="@drawable/ic_copy"
-                                    app:insetBottom="0dp"
-                                    app:insetTop="0dp" />
 
                                 <com.google.android.material.button.MaterialButton
                                     android:id="@+id/txt_instrucoes"
@@ -206,8 +200,6 @@
                                     android:text="@string/link_instrucoes"
                                     android:textColor="?attr/colorOnPrimaryContainer"
                                     app:cornerRadius="24dp"
-                                    app:insetBottom="0dp"
-                                    app:insetTop="0dp" />
                             </LinearLayout>
                         </LinearLayout>
                     </com.google.android.material.card.MaterialCardView>
@@ -222,8 +214,6 @@
                         android:minWidth="0dp"
                         android:text="@string/como_pegar"
                         app:cornerRadius="24dp"
-                        app:insetBottom="0dp"
-                        app:insetTop="0dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -350,8 +340,6 @@
                         android:minWidth="0dp"
                         android:text="@string/bateria_btn"
                         app:cornerRadius="24dp"
-                        app:insetBottom="0dp"
-                        app:insetTop="0dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
@@ -448,8 +436,6 @@
                 app:cornerRadius="24dp"
                 app:icon="@drawable/ic_copy"
                 app:iconSize="18dp"
-                app:insetBottom="0dp"
-                app:insetTop="0dp" />
         </LinearLayout>
 
         <FrameLayout
