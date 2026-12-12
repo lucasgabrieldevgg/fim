@@ -305,3 +305,33 @@ html {
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== mobile motion fix + relaxing sounds (universal layer) =====
+   Entrance animations used to start during load and finish before the
+   phone showed the page, so everything looked static. They now wait for
+   the first paint (.m-go, added by the head script; no-JS = normal). */
+.m-anim:not(.m-go) *, .m-anim:not(.m-go) *::before, .m-anim:not(.m-go) *::after{animation-play-state:paused!important}
+:where(svg,img){flex-shrink:0}
+@keyframes m-fade{from{opacity:0}to{opacity:1}}
+/* reduced-motion middle ground: short opacity fades only — no travel,
+   parallax, marquee or infinite loops, but the page does not look broken */
+@media (prefers-reduced-motion:reduce){
+  html body *, html body *::before, html body *::after{
+    animation-name:m-fade!important;animation-duration:.45s!important;
+    animation-delay:0s!important;animation-iteration-count:1!important;
+    animation-timeline:auto!important;transition-property:opacity,background-color,border-color,color!important;
+    transition-duration:.25s!important}
+}
+#som-toggle{position:fixed;right:calc(env(safe-area-inset-right,0px) + 14px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:999;width:46px;height:46px;
+  flex:none;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:var(--som-bg,#1c1c1e);color:var(--som-fg,#fff);border:1px solid var(--som-line,currentColor);
+  box-shadow:0 6px 20px rgba(0,0,0,.28);opacity:.92;transition:opacity .2s ease,transform .15s ease}
+#som-toggle:active{transform:scale(.94)}
+#som-toggle svg{width:21px;height:21px;flex:none;aspect-ratio:1;display:block}
+#som-toggle[aria-pressed="false"]{opacity:.55}
+#som-toggle[aria-pressed="false"] .som-waves{display:none}
+#som-toggle[aria-pressed="true"] .som-off{display:none}
+
+#som-toggle{--som-bg:#052e22;--som-fg:#6ee7b7}
+.fim-logo img{flex:none;aspect-ratio:1}

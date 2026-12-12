@@ -49,7 +49,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
           io.unobserve(e.target)
         }
       },
-      { threshold: 0.18, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" },
     )
     root.querySelectorAll("[data-reveal]").forEach((el, i) => {
       ;(el as HTMLElement).style.setProperty("--i", String(i % 4))

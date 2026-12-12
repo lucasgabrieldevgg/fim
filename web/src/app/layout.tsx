@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Script from "next/script";
+import { SomRelaxante } from "@/components/fim/som-relaxante";
 
 // Identidade Fim!: Space Grotesk (títulos/UI) + JetBrains Mono (códigos).
 // Nada de Geist, a fonte padrão do template Next/Vercel.
@@ -61,10 +63,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR" suppressHydrationWarning className="dark">
+      <head><Script id="m-anim" strategy="beforeInteractive">{`document.documentElement.classList.add('m-anim');setTimeout(function(){document.documentElement.classList.add('m-go')},1600);if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(function(){document.documentElement.classList.add('m-go')})});`}</Script></head>
       <body
         className={`${fimSans.variable} ${fimMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
+        <SomRelaxante />
       </body>
     </html>
   );
