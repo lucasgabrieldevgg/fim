@@ -28,6 +28,7 @@ export default function Home() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
+      <div className="fim-progress" aria-hidden="true" />
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-500 focus:px-4 focus:py-2.5 focus:font-semibold focus:text-zinc-950"
@@ -38,7 +39,7 @@ export default function Home() {
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-3">
           <button
             onClick={() => navigate("#/")}
-            className="flex min-h-11 items-center gap-2 rounded-md px-1"
+            className="fim-logo flex min-h-11 items-center gap-2 rounded-md px-1"
             aria-label="Ir para o início"
           >
             <img
@@ -58,7 +59,7 @@ export default function Home() {
               size="sm"
               onClick={() => navigate("#/")}
               aria-current={route.view === "inicio" ? "page" : undefined}
-              className="min-h-11 text-zinc-300 hover:text-zinc-100"
+              className="fim-link min-h-11 text-zinc-300 hover:bg-transparent hover:text-zinc-100"
             >
               Início
             </Button>
@@ -67,7 +68,7 @@ export default function Home() {
               size="sm"
               onClick={() => navigate("#/como-funciona")}
               aria-current={route.view === "como-funciona" ? "page" : undefined}
-              className="min-h-11 text-zinc-300 hover:text-zinc-100"
+              className="fim-link min-h-11 text-zinc-300 hover:bg-transparent hover:text-zinc-100"
             >
               <CircleHelp className="size-4" /> Como funciona
             </Button>
@@ -92,7 +93,7 @@ export default function Home() {
               href="https://ntfy.sh"
               target="_blank"
               rel="noreferrer"
-              className="underline underline-offset-2 hover:text-zinc-300"
+              className="fim-link text-zinc-300 hover:text-zinc-100"
             >
               ntfy.sh
             </a>{" "}

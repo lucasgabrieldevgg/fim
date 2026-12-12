@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   ArrowRight,
   BellRing,
@@ -31,6 +31,56 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
   const [code, setCode] = useState("")
   const [recent, setRecent] = useState<string[]>([])
   const [error, setError] = useState<string | null>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const cardRef = useRef<HTMLDivElement>(null)
+
+  // Cascata no scroll (IO) + tilt/magnético só em ponteiro fino.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduced || !("IntersectionObserver" in window)) return
+    root.classList.add("fim-motion")
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue
+          e.target.classList.add("is-in")
+          io.unobserve(e.target)
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -6% 0px" },
+    )
+    root.querySelectorAll("[data-reveal]").forEach((el, i) => {
+      ;(el as HTMLElement).style.setProperty("--i", String(i % 4))
+      io.observe(el)
+    })
+    return () => io.disconnect()
+  }, [])
+
+  const tilt = (e: React.PointerEvent) => {
+    const el = cardRef.current
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    el.style.transform = `perspective(1000px) rotateX(${(-y * 3).toFixed(2)}deg) rotateY(${(x * 3).toFixed(2)}deg) translateY(-2px)`
+  }
+  const untilt = () => {
+    if (cardRef.current) cardRef.current.style.transform = ""
+  }
+  const magnet = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = Math.max(-6, Math.min(6, (e.clientX - r.left - r.width / 2) * 0.18))
+    const y = Math.max(-4, Math.min(4, (e.clientY - r.top - r.height / 2) * 0.22))
+    e.currentTarget.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`
+  }
+  const unmagnet = (e: React.PointerEvent<HTMLButtonElement>) => {
+    e.currentTarget.style.transform = ""
+  }
 
   useEffect(() => {
     let alive = true
@@ -79,30 +129,85 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-16">
-      {/* Hero */}
-      <div className="fim-rise text-center">
-        <Badge
-          variant="outline"
-          className="gap-1.5 border-emerald-800 bg-emerald-950/40 text-emerald-400"
-        >
-          <Sparkles className="size-3.5" />
-          Gratuito • sem cadastro • push via ntfy.sh
-        </Badge>
-        <h1 className="mt-5 text-balance text-4xl font-extrabold tracking-tight text-zinc-50 sm:text-5xl">
-          Seu agente de IA terminou.{" "}
-          <span className="text-emerald-400">Você fica sabendo na hora.</span>
-        </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-pretty text-lg text-zinc-400">
-          Deixe esta aba aberta, passe as instruções para o seu agente e vá fazer outra
-          coisa. Quando a tarefa acabar, o agente envia uma requisição REST e o app toca
-          o aviso na hora, com título definido pela própria IA e, se você quiser, um
-          alarme sonoro.
-        </p>
+    <div ref={rootRef} className="mx-auto w-full max-w-5xl px-4 py-10 sm:py-16">
+      {/* Hero — assimétrico: headline em linhas + o aviso encenado */}
+      <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_.88fr]">
+        <div>
+          <Badge
+            variant="outline"
+            className="fim-rise gap-1.5 border-emerald-800 bg-emerald-950/40 text-emerald-400"
+          >
+            <Sparkles className="size-3.5" />
+            Gratuito • sem cadastro • push via ntfy.sh
+          </Badge>
+          <h1 className="mt-6 text-5xl font-extrabold leading-[0.98] tracking-tight text-zinc-50 sm:text-6xl lg:text-7xl">
+            <span className="fim-line"><span>Seu agente</span></span>
+            <span className="fim-line fim-line-2"><span>de IA <span className="text-emerald-400">terminou.</span></span></span>
+            <span className="fim-line fim-line-3"><span>Você fica sabendo na hora.</span></span>
+          </h1>
+          <p className="fim-hero-sub mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-zinc-400">
+            Deixe esta aba aberta, passe as instruções para o seu agente e vá fazer outra
+            coisa. Quando a tarefa acabar, o agente envia uma requisição REST e o app toca
+            o aviso na hora, com título definido pela própria IA e, se você quiser, um
+            alarme sonoro.
+          </p>
+        </div>
+
+        {/* O momento Fim!: trabalhando… ding! aviso na tela (exemplo) */}
+        <div className="fim-scene relative" aria-hidden="true">
+          <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 shadow-[0_32px_80px_-32px_rgba(16,185,129,.35)]">
+            <div className="flex items-center gap-2 border-b border-zinc-800 pb-4">
+              <span className="size-2.5 rounded-full bg-zinc-700" />
+              <span className="size-2.5 rounded-full bg-zinc-700" />
+              <span className="size-2.5 rounded-full bg-emerald-500" />
+              <span className="ml-2 font-mono text-xs text-zinc-500">seu-agente · tarefa longa</span>
+            </div>
+            <p className="fim-working mt-5 font-mono text-sm text-zinc-400">
+              trabalhando
+              <span className="fim-dot">.</span>
+              <span className="fim-dot">.</span>
+              <span className="fim-dot">.</span>
+            </p>
+            <div className="fim-toast mt-4 flex items-start gap-3 rounded-xl border border-emerald-800 bg-emerald-950/50 p-4">
+              <span className="relative mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full bg-emerald-500">
+                <span className="fim-ring absolute inset-0 rounded-full border-2 border-emerald-400" />
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="#09090b" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <path className="fim-check-path" d="M4.5 12.5 9.5 17.5 19.5 6.5" />
+                </svg>
+              </span>
+              <span>
+                <span className="block font-semibold text-zinc-50">Tarefa concluída!</span>
+                <span className="mt-0.5 block text-sm text-zinc-400">
+                  Título definido pela IA · aviso enviado agora
+                </span>
+              </span>
+              <span className="ml-auto font-mono text-[11px] text-emerald-400">agora</span>
+            </div>
+            <p className="mt-4 font-mono text-[11px] uppercase tracking-[.18em] text-zinc-600">
+              exemplo de aviso
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Marquee da marca */}
+      <div className="fim-marquee mt-14 border-y border-zinc-800/80 py-3" aria-hidden="true">
+        <div className="fim-marquee-track text-sm font-extrabold uppercase tracking-[.22em] text-zinc-500">
+          {[0, 1].map((n) => (
+            <span key={n}>
+              Terminou <b className="text-emerald-400">✓</b>&nbsp;&nbsp;Você sabe na hora{" "}
+              <b className="text-emerald-400">✓</b>&nbsp;&nbsp;Sem cadastro{" "}
+              <b className="text-emerald-400">✓</b>&nbsp;&nbsp;Push no celular{" "}
+              <b className="text-emerald-400">✓</b>&nbsp;&nbsp;Qualquer agente REST{" "}
+              <b className="text-emerald-400">✓</b>
+            </span>
+          ))}
+        </div>
       </div>
 
       {/* Entrada de código */}
-      <Card className="fim-rise fim-rise-1 mt-10 border-zinc-800 bg-zinc-900">
+      <div ref={cardRef} onPointerMove={tilt} onPointerLeave={untilt}>
+      <Card className="fim-card fim-rise fim-rise-1 mt-10 border-zinc-800 bg-zinc-900">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <KeyRound className="size-5 text-emerald-400" />
@@ -149,9 +254,11 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
               )}
               <Button
                 onClick={() => openPanel(code.trim())}
-                className="h-11 flex-1 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-400 sm:flex-none"
+                onPointerMove={magnet}
+                onPointerLeave={unmagnet}
+                className="fim-fill h-11 flex-1 bg-emerald-500 font-semibold text-zinc-950 hover:bg-emerald-500 sm:flex-none"
               >
-                Abrir painel <ArrowRight className="size-4" />
+                Abrir painel <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Button>
             </div>
           </div>
@@ -180,11 +287,12 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
           )}
         </CardContent>
       </Card>
+      </div>
 
       {/* Passos */}
-      <ol className="relative mt-12 space-y-10 border-l border-zinc-800 pl-8">
-        <li className="relative">
-          <span className="absolute -left-[41px] flex size-8 items-center justify-center rounded-full border border-emerald-800 bg-zinc-950 text-sm font-bold text-emerald-400">
+      <ol className="fim-steps relative mt-14 space-y-10 border-l border-zinc-800 pl-8">
+        <li className="relative" data-reveal>
+          <span className="fim-step-num absolute -left-[41px] flex size-8 items-center justify-center rounded-full border border-emerald-800 bg-zinc-950 text-sm font-bold text-emerald-400">
             1
           </span>
           <h3 className="text-lg font-semibold text-zinc-100">Abra o painel</h3>
@@ -194,8 +302,8 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
             olhos que a gente grita por você.
           </p>
         </li>
-        <li className="relative">
-          <span className="absolute -left-[41px] flex size-8 items-center justify-center rounded-full border border-emerald-800 bg-zinc-950 text-sm font-bold text-emerald-400">
+        <li className="relative" data-reveal>
+          <span className="fim-step-num absolute -left-[41px] flex size-8 items-center justify-center rounded-full border border-emerald-800 bg-zinc-950 text-sm font-bold text-emerald-400">
             2
           </span>
           <h3 className="text-lg font-semibold text-zinc-100">Configure o agente</h3>
@@ -205,8 +313,8 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
             tarefa, com o título que ela quiser.
           </p>
         </li>
-        <li className="relative">
-          <span className="absolute -left-[41px] flex size-8 items-center justify-center rounded-full border border-emerald-800 bg-zinc-950 text-sm font-bold text-emerald-400">
+        <li className="relative" data-reveal>
+          <span className="fim-step-num absolute -left-[41px] flex size-8 items-center justify-center rounded-full border border-emerald-800 bg-zinc-950 text-sm font-bold text-emerald-400">
             3
           </span>
           <h3 className="text-lg font-semibold text-zinc-100">Receba o aviso</h3>
@@ -219,7 +327,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
       </ol>
 
       {/* Selos */}
-      <div className="fim-rise fim-rise-2 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-400">
+      <div data-reveal className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-400">
         <span className="flex items-center gap-2">
           <BellRing className="size-4 text-emerald-500" /> Notificação + título customizado
         </span>
@@ -240,7 +348,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
       <div className="mt-8 text-center">
         <Button
           variant="link"
-          className="h-auto min-h-11 whitespace-normal px-2 text-center text-emerald-400"
+          className="fim-link h-auto min-h-11 whitespace-normal px-2 text-center text-emerald-400 hover:no-underline"
           onClick={() => navigate("#/como-funciona")}
         >
           Ver como funciona em detalhes (celular, APK, deploy) <ArrowRight className="size-4" />
