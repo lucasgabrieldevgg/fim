@@ -35,9 +35,6 @@
         <item name="colorSurfaceContainer">@color/md_surface_container</item>
         <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
         <item name="colorSurfaceContainerHighest">@color/md_surface_container_highest</item>
-        <item name="colorInverseSurface">@color/md_inverse_surface</item>
-        <item name="colorInverseOnSurface">@color/md_inverse_on_surface</item>
-        <item name="colorInversePrimary">@color/md_inverse_primary</item>
         <item name="scrimBackground">@color/md_scrim</item>
 
         <!-- Edge-to-edge -->
