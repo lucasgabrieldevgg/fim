@@ -1,9 +1,8 @@
 "use client"
 
 import { useEffect } from "react"
-import { CircleHelp } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Toaster } from "@/components/ui/sonner"
+import { CircleHelp, House } from "lucide-react"
+import { Toaster } from "sonner"
 import { useHashRoute } from "@/hooks/use-hash-route"
 import { isValidCode } from "@/lib/fim-shared"
 import { Landing } from "@/components/fim/landing"
@@ -14,7 +13,6 @@ import { HowItWorks } from "@/components/fim/how-it-works"
 export default function Home() {
   const [route, navigate] = useHashRoute()
 
-  // Título da página muda conforme a visão
   useEffect(() => {
     document.title = "Fim! — o aviso de tarefa concluída do seu agente de IA"
   }, [])
@@ -26,51 +24,57 @@ export default function Home() {
     }
   }, [route, navigate])
 
+  const navBtn = (ativo: boolean) =>
+    `inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-base font-bold transition-colors ${
+      ativo
+        ? "bg-verde text-verde-fundo"
+        : "text-nevoa hover:bg-mata-2 hover:text-tinta"
+    }`
+
   return (
-    <div className="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100">
+    <div className="flex min-h-dvh flex-col bg-noite text-tinta">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-emerald-600 focus:px-4 focus:py-2 focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-verde focus:px-5 focus:py-2.5 focus:font-bold focus:text-verde-fundo"
       >
         Pular para o conteúdo
       </a>
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950">
-        <div className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-3">
+
+      <header className="sticky top-0 z-40 border-b border-linha bg-noite/95 backdrop-blur-sm">
+        <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <button
             onClick={() => navigate("#/")}
-            className="flex min-h-11 items-center gap-2 rounded-md px-1"
-            aria-label="Ir para o início"
+            className="flex min-h-11 items-center gap-3 rounded-full pr-2"
+            aria-label="Fim! — ir para o início"
           >
             <img
-              src="/logo.svg"
+              src="/icon-512.png"
               alt=""
-              width={32}
-              height={32}
-              className="size-8 rounded-lg"
+              width={44}
+              height={44}
+              className="size-11 rounded-[14px]"
             />
-            <span className="text-lg font-extrabold tracking-tight">
-              Fim<span className="text-emerald-400">!</span>
+            <span className="text-2xl font-extrabold tracking-[-0.02em]">
+              fim<span className="text-verde">!</span>
             </span>
           </button>
           <nav className="flex items-center gap-1" aria-label="Navegação principal">
-            <Button
-              variant="ghost"
-              size="sm"
+            <button
               onClick={() => navigate("#/")}
               aria-current={route.view === "inicio" ? "page" : undefined}
-              className="min-h-11 text-zinc-300 hover:text-zinc-100"
+              className={navBtn(route.view === "inicio")}
             >
-              Início
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
+              <House className="size-5" aria-hidden />
+              <span className="hidden sm:inline">Início</span>
+            </button>
+            <button
               onClick={() => navigate("#/como-funciona")}
               aria-current={route.view === "como-funciona" ? "page" : undefined}
-              className="min-h-11 text-zinc-300 hover:text-zinc-100"
+              className={navBtn(route.view === "como-funciona")}
             >
-              <CircleHelp className="size-4" /> Como funciona
-            </Button>
+              <CircleHelp className="size-5" aria-hidden />
+              Como funciona
+            </button>
           </nav>
         </div>
       </header>
@@ -84,25 +88,44 @@ export default function Home() {
         {route.view === "como-funciona" && <HowItWorks navigate={navigate} />}
       </main>
 
-      <footer className="mt-auto border-t border-zinc-800/80 bg-zinc-950 pb-[env(safe-area-inset-bottom)]">
-        <div className="mx-auto flex w-full max-w-4xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-zinc-400 sm:flex-row">
-          <p>
-            Fim! — avisos de conclusão para agentes de IA. Push via{" "}
-            <a
-              href="https://ntfy.sh"
-              target="_blank"
-              rel="noreferrer"
-              className="underline underline-offset-2 hover:text-zinc-300"
-            >
-              ntfy.sh
-            </a>{" "}
-            (open source).
+      <footer className="mt-auto border-t border-linha pb-[env(safe-area-inset-bottom)]">
+        <div className="mx-auto flex w-full max-w-5xl flex-col items-start justify-between gap-3 px-4 py-6 text-sm text-nevoa sm:flex-row sm:items-center sm:px-6">
+          <p className="flex items-center gap-2.5">
+            <img src="/icon-512.png" alt="" width={28} height={28} className="size-7 rounded-lg" />
+            <span>
+              <strong className="text-tinta">
+                fim<span className="text-verde">!</span>
+              </strong>{" "}
+              — avisos de conclusão para agentes de IA. Push via{" "}
+              <a
+                href="https://ntfy.sh"
+                target="_blank"
+                rel="noreferrer"
+                className="font-bold text-verde-claro underline decoration-verde/50 underline-offset-4 hover:decoration-verde-claro"
+              >
+                ntfy.sh
+              </a>{" "}
+              (open source).
+            </span>
           </p>
           <p>Deixe a aba aberta e configure o som do jeito que preferir.</p>
         </div>
       </footer>
 
-      <Toaster theme="dark" position="top-center" richColors />
+      <Toaster
+        theme="dark"
+        position="top-center"
+        toastOptions={{
+          style: {
+            background: "#12241a",
+            border: "1px solid rgb(190 242 208 / 0.2)",
+            color: "#f2f7f2",
+            borderRadius: "20px",
+            fontFamily: "var(--font-fim-sans), system-ui, sans-serif",
+            fontWeight: 600,
+          },
+        }}
+      />
     </div>
   )
 }

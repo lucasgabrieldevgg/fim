@@ -5,44 +5,15 @@ import {
   AlarmClock,
   BellOff,
   BellRing,
-  BotMessageSquare,
   CircleCheck,
-  CircleDashed,
   Loader2,
   MonitorSmartphone,
   RadioTower,
   Send,
   Trash2,
   Volume2,
+  VolumeX,
 } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
-import { Switch } from "@/components/ui/switch"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
 import { toast } from "sonner"
 import { AlarmEngine } from "@/lib/audio"
 import {
@@ -52,6 +23,7 @@ import {
   type SoundMode,
 } from "@/lib/fim-shared"
 import { CopyButton } from "./copy-button"
+import { Btn, Exclamacao } from "./primitives"
 
 type Item = { key: string; title: string; message: string; at: number }
 
@@ -115,6 +87,7 @@ export function Panel({ code }: { code: string }) {
   const flashRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const wakeLockRef = useRef<WakeLockSentinelLike | null>(null)
   const soundModeRef = useRef<SoundMode>("ding")
+  const dialogRef = useRef<HTMLDialogElement | null>(null)
 
   const instructions = buildAgentInstructions(
     typeof window === "undefined" ? "" : window.location.origin,
@@ -447,244 +420,317 @@ export function Panel({ code }: { code: string }) {
     toast.success("Histórico limpo")
   }
 
-  const statusBadge =
-    status === "tempo-real" ? (
-      <Badge className="gap-1.5 border-emerald-500/30 bg-emerald-500/10 text-emerald-400" variant="outline">
-        <span className="relative flex size-2">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-          <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
-        </span>
-        Tempo real
-      </Badge>
-    ) : status === "alternativo" ? (
-      <Badge className="gap-1.5 border-amber-500/30 bg-amber-500/10 text-amber-400" variant="outline">
-        <RadioTower className="size-3" />
-        Modo alternativo (verificando a cada 5 s)
-      </Badge>
-    ) : (
-      <Badge className="gap-1.5 border-zinc-700 bg-zinc-800 text-zinc-400" variant="outline">
-        <Loader2 className="size-3 motion-safe:animate-spin" />
-        Conectando...
-      </Badge>
-    )
-
-  const permissionBtn =
-    permission === "granted" ? (
-      <Button variant="outline" disabled className="border-emerald-500/30 text-emerald-400">
-        <CircleCheck className="size-4" /> Notificações ativas
-      </Button>
-    ) : permission === "denied" ? (
-      <Button variant="outline" disabled className="border-red-500/30 text-red-400">
-        <BellOff className="size-4" /> Bloqueadas pelo navegador
-      </Button>
-    ) : (
-      <Button variant="outline" onClick={askPermission} className="border-zinc-700">
-        <BellRing className="size-4" /> Ativar notificações
-      </Button>
-    )
+  const somIcones: Record<SoundMode, typeof Volume2> = {
+    ding: Volume2,
+    alarme: AlarmClock,
+    mudo: VolumeX,
+  }
+  const somRotulos: Record<SoundMode, string> = {
+    ding: "Ding curto",
+    alarme: "Alarme contínuo",
+    mudo: "Sem som",
+  }
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
-      {/* Cabeçalho do painel */}
-      <Card className="border-zinc-800 bg-zinc-900/60">
-        <CardHeader className="pb-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle className="text-sm font-medium text-zinc-400">Seu código</CardTitle>
-              <div className="mt-1 flex items-center gap-2">
-                <code className="max-w-full break-all rounded-md border border-zinc-800 bg-zinc-950 px-2.5 py-1 font-mono text-lg text-emerald-300">
-                  {code}
-                </code>
-                <CopyButton text={code} variant="ghost" aria-label="Copiar código" />
-              </div>
-            </div>
-            <div className="flex flex-col items-end gap-2" role="status" aria-live="polite">{statusBadge}</div>
-          </div>
-        </CardHeader>
-        <CardContent className="flex flex-wrap items-center gap-3 border-t border-zinc-800 pt-4">
-          {permissionBtn}
-          <div className="flex w-full items-center gap-2 sm:w-auto">
-            <label htmlFor="modo-som" className="flex items-center gap-2 text-sm text-zinc-300">
-              <Volume2 className="size-4 text-zinc-400" aria-hidden /> Som
-            </label>
-            <Select value={soundMode} onValueChange={changeSound}>
-              <SelectTrigger id="modo-som" className="min-h-11 w-full flex-1 border-zinc-700 bg-zinc-950 sm:w-[240px] sm:flex-none">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent className="border-zinc-800 bg-zinc-950">
-                {SOUND_MODES.map((m) => (
-                  <SelectItem key={m.value} value={m.value}>
-                    {m.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="flex min-h-11 items-center gap-2">
-            <MonitorSmartphone className="size-4 text-zinc-400" aria-hidden />
-            <Switch
-              id="tela-ligada"
-              checked={wakeLockOn}
-              onCheckedChange={(v) => setWakeLockOn(v)}
-            />
-            <label htmlFor="tela-ligada" className="cursor-pointer text-sm text-zinc-300">
-              Manter tela ligada
-            </label>
-          </div>
-          <Button onClick={sendTest} disabled={testing} className="min-h-11 w-full bg-emerald-600 hover:bg-emerald-500 sm:ml-auto sm:w-auto">
-            {testing ? (
-              <Loader2 className="size-4 motion-safe:animate-spin" />
-            ) : (
-              <Send className="size-4" />
-            )}
-            Testar agora
-          </Button>
-        </CardContent>
-      </Card>
-
-      {/* Último aviso */}
-      <Card
-        className={
-          ringing
-            ? "border-red-500 motion-safe:animate-pulse bg-red-950/30"
-            : "border-zinc-800 bg-zinc-900/60"
-        }
+    <div className="mx-auto w-full max-w-4xl space-y-6 px-4 py-8 sm:px-6 sm:py-10">
+      {/* Cabeçalho do canal: código gigante + status vivo */}
+      <section
+        aria-labelledby="titulo-canal-painel"
+        className="fim-sobe rounded-[28px] border border-linha bg-mata p-6 sm:p-8"
       >
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-sm font-medium text-zinc-400">
-            <BellRing className="size-4" /> Último aviso
-          </CardTitle>
-        </CardHeader>
-        <CardContent aria-live="polite">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h1
+              id="titulo-canal-painel"
+              className="text-base font-bold text-nevoa"
+            >
+              Seu canal<span aria-hidden className="text-verde">!</span>
+            </h1>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              <code className="max-w-full break-all rounded-full border-2 border-linha bg-noite px-5 py-2.5 font-mono text-xl font-bold text-verde-claro sm:text-2xl">
+                {code}
+              </code>
+              <CopyButton text={code} aria-label="Copiar código" />
+            </div>
+          </div>
+          <p role="status" aria-live="polite" className="shrink-0">
+            {status === "tempo-real" ? (
+              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mata-3 px-4 py-2 text-base font-bold text-verde-claro">
+                <span aria-hidden className="fim-pulso size-3 rounded-full bg-verde" />
+                Tempo real
+              </span>
+            ) : status === "alternativo" ? (
+              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mata-3 px-4 py-2 text-base font-bold text-alerta">
+                <RadioTower className="size-5" aria-hidden />
+                Modo alternativo (verificando a cada 5 s)
+              </span>
+            ) : (
+              <span className="inline-flex min-h-11 items-center gap-2.5 rounded-full bg-mata-3 px-4 py-2 text-base font-bold text-nevoa">
+                <Loader2 className="size-5 motion-safe:animate-spin" aria-hidden />
+                Conectando...
+              </span>
+            )}
+          </p>
+        </div>
+
+        {/* Controles: notificações, som, tela ligada, teste */}
+        <div className="mt-7 space-y-6 border-t border-linha pt-7">
+          <fieldset>
+            <legend className="flex items-center gap-2 text-base font-bold text-tinta">
+              <Volume2 className="size-5 text-verde" aria-hidden />
+              Som do aviso
+            </legend>
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+              {SOUND_MODES.map((m) => {
+                const Icone = somIcones[m.value]
+                const ativo = soundMode === m.value
+                return (
+                  <label
+                    key={m.value}
+                    className={`flex min-h-14 cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 px-4 py-3 text-center text-base font-bold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-[3px] has-[:focus-visible]:outline-verde-claro ${
+                      ativo
+                        ? "border-verde bg-verde text-verde-fundo"
+                        : "border-linha bg-noite text-nevoa hover:border-verde hover:text-tinta"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="modo-som"
+                      value={m.value}
+                      checked={ativo}
+                      onChange={() => changeSound(m.value)}
+                      className="sr-only"
+                    />
+                    <Icone className="size-5 shrink-0" aria-hidden />
+                    {somRotulos[m.value]}
+                  </label>
+                )
+              })}
+            </div>
+            {soundMode === "alarme" && (
+              <p className="mt-2.5 text-base text-nevoa">
+                O alarme toca sem parar até você desligar no botão que aparece aqui.
+              </p>
+            )}
+          </fieldset>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {permission === "granted" ? (
+              <span className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 border-verde/50 px-5 py-2.5 text-base font-bold text-verde-claro">
+                <CircleCheck className="size-5" aria-hidden />
+                Notificações ativas
+              </span>
+            ) : permission === "denied" ? (
+              <span className="inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 border-red-400/50 px-5 py-2.5 text-base font-bold text-perigo">
+                <BellOff className="size-5" aria-hidden />
+                Bloqueadas pelo navegador
+              </span>
+            ) : (
+              <Btn variant="contorno" onClick={askPermission} className="min-h-12">
+                <BellRing className="size-5" aria-hidden />
+                Ativar notificações
+              </Btn>
+            )}
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={wakeLockOn}
+              onClick={() => setWakeLockOn((v) => !v)}
+              className="inline-flex min-h-12 items-center gap-3 rounded-full border-2 border-linha bg-noite py-1.5 pl-5 pr-1.5 text-base font-bold text-tinta transition-colors hover:border-verde"
+            >
+              <MonitorSmartphone className="size-5 text-verde" aria-hidden />
+              Manter tela ligada
+              <span
+                aria-hidden
+                className={`relative h-9 w-16 shrink-0 rounded-full transition-colors ${
+                  wakeLockOn ? "bg-verde" : "bg-mata-3"
+                }`}
+              >
+                <span
+                  className={`absolute top-1 size-7 rounded-full bg-tinta transition-[left] duration-200 ${
+                    wakeLockOn ? "left-8" : "left-1"
+                  }`}
+                />
+              </span>
+            </button>
+
+            <Btn
+              onClick={sendTest}
+              disabled={testing}
+              className="min-h-12 px-6 sm:ml-auto"
+            >
+              {testing ? (
+                <Loader2 className="size-5 motion-safe:animate-spin" aria-hidden />
+              ) : (
+                <Send className="size-5" aria-hidden />
+              )}
+              Testar agora
+            </Btn>
+          </div>
+        </div>
+      </section>
+
+      {/* Último aviso: o cartaz da página */}
+      <section
+        aria-labelledby="titulo-ultimo-aviso"
+        className={`fim-sobe fim-sobe-1 rounded-[28px] border p-6 sm:p-8 ${
+          ringing
+            ? "fim-alarme border-red-400"
+            : "border-linha bg-mata"
+        }`}
+      >
+        <h2
+          id="titulo-ultimo-aviso"
+          className="flex items-center gap-2.5 text-base font-bold text-nevoa"
+        >
+          <BellRing className="size-5 text-verde" aria-hidden />
+          Último aviso
+        </h2>
+        <div aria-live="polite">
           {current ? (
-            <div className="space-y-2">
-              <h3 className="break-words text-2xl font-bold tracking-tight text-zinc-50">
+            <div className="mt-4">
+              <h3 className="break-words text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.02em] text-tinta sm:text-5xl">
                 {current.title}
               </h3>
               {current.message && (
-                <p className="break-words text-zinc-200">{current.message}</p>
+                <p className="mt-3 max-w-2xl break-words text-lg leading-relaxed text-tinta/90">
+                  {current.message}
+                </p>
               )}
-              <p className="text-xs tabular-nums text-zinc-400">
-                <time dateTime={new Date(current.at).toISOString()}>{relativeTime(current.at)}</time>
+              <p className="mt-4 text-base font-semibold tabular-nums text-nevoa">
+                <time dateTime={new Date(current.at).toISOString()}>
+                  {relativeTime(current.at)}
+                </time>
               </p>
               {ringing && (
-                <Button
-                  size="lg"
-                  variant="destructive"
+                <Btn
+                  variant="perigo"
                   onClick={stopRinging}
-                  className="mt-3 w-full text-base font-bold"
+                  className="mt-6 min-h-16 w-full text-xl font-extrabold uppercase tracking-wide"
                 >
-                  <AlarmClock className="size-5" /> PARAR ALARME
-                </Button>
+                  <AlarmClock className="size-6" aria-hidden />
+                  Parar alarme
+                </Btn>
               )}
             </div>
           ) : (
-            <div className="flex items-start gap-3 py-4 text-zinc-400">
-              <CircleDashed className="size-5" />
-              <p>
-                Nenhum aviso ainda. Deixe esta aba aberta: quando seu agente terminar a
-                tarefa, o aviso aparece aqui.
+            <div className="mt-4 flex items-start gap-5 py-2">
+              <Exclamacao className="shrink-0 text-6xl opacity-40" />
+              <p className="max-w-xl text-lg leading-relaxed text-nevoa">
+                Nenhum aviso ainda. Deixe esta aba aberta: quando seu agente terminar
+                a tarefa, o aviso aparece aqui, bem grande, pra você ver de longe.
               </p>
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      {/* Próximo passo */}
-      <Card className="border-emerald-900/50 bg-emerald-950/20">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-base">
-            <BotMessageSquare className="size-5 text-emerald-400" />
-            Próximo passo: configure seu agente de IA
-          </CardTitle>
-          <CardDescription className="text-zinc-400">
-            Abra a página de instruções, copie o bloco de texto e cole nas instruções do
-            seu agente (ou passe o link para ele). Quando a tarefa terminar, o aviso
-            chega aqui automaticamente.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-wrap gap-3">
-          <CopyButton text={instructions} label="Copiar instruções completas" variant="default" className="bg-emerald-600 hover:bg-emerald-500" />
-          <Button
-            variant="outline"
-            className="border-emerald-800 text-emerald-300"
+      {/* Próximo passo: bloco verde invertido, impossível de ignorar */}
+      <section
+        aria-labelledby="titulo-proximo-passo"
+        className="fim-sobe fim-sobe-2 rounded-[28px] bg-verde p-6 text-verde-fundo sm:p-8"
+      >
+        <h2
+          id="titulo-proximo-passo"
+          className="text-balance text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-4xl"
+        >
+          Próximo passo: configure seu agente de IA!
+        </h2>
+        <p className="mt-3 max-w-2xl text-base font-medium leading-relaxed sm:text-lg">
+          Abra a página de instruções, copie o bloco de texto e cole nas instruções do
+          seu agente (ou passe o link para ele). Quando a tarefa terminar, o aviso
+          chega aqui automaticamente.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <CopyButton
+            text={instructions}
+            label="Copiar instruções completas"
+            variant="escuro"
+            className="min-h-14 px-6 text-lg"
+          />
+          <Btn
+            variant="escuro"
+            className="min-h-14 px-6 text-lg"
             onClick={() => (window.location.hash = `#/agente/${code}`)}
           >
             Abrir página de instruções
-          </Button>
+          </Btn>
           <CopyButton
             text={`${window.location.origin}/#/agente/${code}`}
             label="Copiar link"
+            variant="escuro"
+            className="min-h-14 px-6 text-lg"
           />
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
-      {/* Histórico */}
-      <Card className="border-zinc-800 bg-zinc-900/60">
-        <CardHeader className="flex flex-row items-center justify-between pb-2">
-          <CardTitle className="text-base">Histórico ({items.length})</CardTitle>
+      {/* Histórico: linha do tempo com o ponto verde */}
+      <section
+        aria-labelledby="titulo-historico"
+        className="rounded-[28px] border border-linha bg-mata p-6 sm:p-8"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h2
+            id="titulo-historico"
+            className="text-2xl font-extrabold tracking-[-0.01em] text-tinta"
+          >
+            Histórico{" "}
+            <span className="text-verde-claro">({items.length})</span>
+          </h2>
           {items.length > 0 && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <Button variant="ghost" size="sm" className="min-h-11 text-zinc-400 hover:text-red-300">
-                  <Trash2 className="size-4" /> Limpar
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent className="border-zinc-800 bg-zinc-950">
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Limpar o histórico?</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    Os avisos mostrados nesta aba serão apagados. Novos avisos continuam
-                    chegando normalmente.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <AlertDialogFooter>
-                  <AlertDialogCancel className="border-zinc-800">Cancelar</AlertDialogCancel>
-                  <AlertDialogAction onClick={clearHistory} className="bg-red-600 hover:bg-red-500">
-                    Limpar
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
+            <Btn
+              variant="fantasma"
+              onClick={() => dialogRef.current?.showModal()}
+              className="text-nevoa hover:text-perigo"
+            >
+              <Trash2 className="size-5" aria-hidden />
+              Limpar
+            </Btn>
           )}
-        </CardHeader>
-        <CardContent>
-          {items.length === 0 ? (
-            <p className="py-4 text-sm text-zinc-400">
-              O histórico desta sessão aparece aqui, com os avisos mais recentes no topo.
-            </p>
-          ) : (
-            <ul className="scroll-thin max-h-96 space-y-3 overflow-y-auto pr-2">
-              {items.map((it) => (
-                <li
-                  key={it.key}
-                  className="rounded-lg border border-zinc-800 bg-zinc-950/60 p-3"
-                >
+        </div>
+
+        {items.length === 0 ? (
+          <p className="mt-4 text-base leading-relaxed text-nevoa">
+            O histórico desta sessão aparece aqui, com os avisos mais recentes no
+            topo.
+          </p>
+        ) : (
+          <ul className="scroll-thin mt-5 max-h-[26rem] space-y-0 overflow-y-auto pr-2">
+            {items.map((it) => (
+              <li key={it.key} className="relative flex gap-4 pb-5 last:pb-1">
+                <span aria-hidden className="flex flex-col items-center">
+                  <span className="mt-1.5 size-3 shrink-0 rounded-full bg-verde" />
+                  <span className="mt-1 w-0.5 flex-1 rounded bg-mata-3" />
+                </span>
+                <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="break-words font-medium text-zinc-100">{it.title}</p>
-                      {it.message && (
-                        <p className="mt-0.5 break-words text-sm text-zinc-300">{it.message}</p>
-                      )}
-                    </div>
+                    <p className="break-words text-lg font-bold text-tinta">
+                      {it.title}
+                    </p>
                     <time
                       dateTime={new Date(it.at).toISOString()}
-                      className="shrink-0 text-xs tabular-nums text-zinc-400"
+                      className="shrink-0 pt-1 text-sm font-semibold tabular-nums text-musgo"
                     >
                       {relativeTime(it.at)}
                     </time>
                   </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </CardContent>
-      </Card>
+                  {it.message && (
+                    <p className="mt-0.5 break-words text-base leading-relaxed text-nevoa">
+                      {it.message}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
-      <p className="text-center text-xs text-zinc-400">
-        Dica: gere um código novo em{' '}
+      <p className="text-center text-base text-nevoa">
+        Dica: gere um código novo em{" "}
         <button
-          className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-zinc-200"
+          className="inline-flex min-h-11 items-center font-bold text-verde-claro underline decoration-verde/50 underline-offset-4 hover:decoration-verde-claro"
           onClick={() => {
             try {
               navigator.clipboard.writeText(generateCode())
@@ -693,9 +739,41 @@ export function Panel({ code }: { code: string }) {
           }}
         >
           Início
-        </button>{' '}
+        </button>{" "}
         se quiser recomeçar com um canal novo.
       </p>
+
+      {/* Confirmação de limpar histórico (diálogo nativo, foco preso) */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby="titulo-limpar"
+        aria-describedby="descricao-limpar"
+        className="m-auto w-[min(92vw,28rem)] rounded-[28px] border border-linha bg-mata p-0 text-tinta backdrop:bg-black/70"
+      >
+        <div className="p-7">
+          <h2 id="titulo-limpar" className="text-2xl font-extrabold tracking-[-0.01em]">
+            Limpar o histórico?
+          </h2>
+          <p id="descricao-limpar" className="mt-3 text-base leading-relaxed text-nevoa">
+            Os avisos mostrados nesta aba serão apagados. Novos avisos continuam
+            chegando normalmente.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-end gap-3">
+            <Btn variant="contorno" onClick={() => dialogRef.current?.close()}>
+              Cancelar
+            </Btn>
+            <Btn
+              variant="perigo"
+              onClick={() => {
+                dialogRef.current?.close()
+                void clearHistory()
+              }}
+            >
+              Limpar
+            </Btn>
+          </div>
+        </div>
+      </dialog>
     </div>
   )
 }

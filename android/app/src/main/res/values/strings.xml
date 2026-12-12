@@ -18,15 +18,18 @@
     <string name="codigo_criado_toast">Código criado! Guarde bem.</string>
 
     <!-- Aviso Play Protect (pedido do usuário: sempre explícito) -->
-    <string name="pp_titulo">⚠️ Sobre o Play Protect</string>
+    <string name="pp_titulo">Sobre o Play Protect</string>
     <string name="pp_texto">Na instalação, o Google Play Protect pode avisar que o app é \"desconhecido\" ou \"nocivo\". É um falso positivo comum em apps instalados fora da Play Store: o Fim! não coleta nada — só escuta o seu código no ntfy.sh. Quer conferir? Peça pro seu agente de IA auditar o código aberto em github.com/lucasgabrieldevgg/fim/tree/main/android e o APK antes de instalar.</string>
 
     <!-- Dica de bateria -->
+    <string name="bateria_titulo">Bateria</string>
     <string name="bateria_texto">Para ser avisado na hora, mesmo com a tela apagada, tire o Fim! da otimização de bateria.</string>
     <string name="bateria_btn">Abrir configurações</string>
 
     <!-- Tela principal -->
     <string name="toolbar_title">Fim!</string>
+    <string name="avisos_titulo">Avisos</string>
+    <string name="copiar_codigo_desc">Copiar código</string>
     <string name="status_ao_vivo">Ao vivo · escutando</string>
     <string name="status_conectando">Conectando…</string>
     <string name="status_sem_internet">Sem internet — reconecta sozinho</string>

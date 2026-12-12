@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Identidade Fim!: Space Grotesk (títulos/UI) + JetBrains Mono (códigos).
-// Nada de Geist, a fonte padrão do template Next/Vercel.
-const fimSans = Space_Grotesk({
+// Identidade Fim!: Bricolage Grotesque (display e UI — letra com personalidade,
+// nada de fonte padrão de template) + JetBrains Mono só para código de verdade.
+const fimSans = Bricolage_Grotesque({
   variable: "--font-fim-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 const fimMono = JetBrains_Mono({
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Fim!" }],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/logo.svg",
+    icon: "/icon-512.png",
     apple: "/icon-192.png",
   },
   openGraph: {
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090b",
+  themeColor: "#060d09",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,7 +58,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning className="dark">
       <body
-        className={`${fimSans.variable} ${fimMono.variable} antialiased bg-background text-foreground`}
+        className={`${fimSans.variable} ${fimMono.variable} bg-noite font-sans text-tinta antialiased`}
       >
         {children}
       </body>

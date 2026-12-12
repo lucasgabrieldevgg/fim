@@ -1,30 +1,51 @@
 "use client"
 
-import { useMemo } from "react"
-import {
-  AlertTriangle,
-  ArrowLeft,
-  BotMessageSquare,
-  Info,
-  ListChecks,
-  TerminalSquare,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card"
+import { useMemo, type ReactNode } from "react"
+import { ArrowLeft, TriangleAlert } from "lucide-react"
 import { MAX_MESSAGE, MAX_TITLE, buildAgentInstructions } from "@/lib/fim-shared"
 import { CopyButton } from "./copy-button"
+import { Btn } from "./primitives"
 
 function CodeBlock({ children }: { children: string }) {
   return (
-    <pre className="scroll-thin overflow-x-auto rounded-lg border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs leading-relaxed text-zinc-300 sm:text-sm">
+    <pre className="scroll-thin overflow-x-auto rounded-3xl border border-linha bg-noite p-5 font-mono text-sm leading-relaxed text-tinta">
       {children}
     </pre>
+  )
+}
+
+function Secao({
+  numero,
+  titulo,
+  children,
+}: {
+  numero: number
+  titulo: string
+  children: ReactNode
+}) {
+  return (
+    <section className="grid gap-3 border-t border-linha py-9 first:border-t-0 sm:grid-cols-[auto_1fr] sm:gap-8">
+      <span aria-hidden className="numero-vazado text-6xl font-extrabold leading-none sm:text-7xl">
+        {numero}
+      </span>
+      <div className="min-w-0 max-w-2xl">
+        <h2 className="text-2xl font-extrabold tracking-[-0.01em] text-tinta sm:text-3xl">
+          {titulo}
+          <span aria-hidden className="text-verde">!</span>
+        </h2>
+        <div className="mt-4 space-y-4 text-base leading-relaxed text-nevoa sm:text-lg">
+          {children}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Codigo({ children }: { children: ReactNode }) {
+  return (
+    <code className="break-all rounded-lg bg-mata-2 px-1.5 py-0.5 font-mono text-[0.92em] font-bold text-verde-claro">
+      {children}
+    </code>
   )
 }
 
@@ -40,154 +61,109 @@ export function AgentInstructions({
   const full = useMemo(() => buildAgentInstructions(origin, code), [origin, code])
 
   return (
-    <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8">
-      <Button
-        variant="ghost"
-        size="sm"
-        className="-ml-2 min-h-11 text-zinc-300"
+    <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
+      <Btn
+        variant="fantasma"
+        className="-ml-3"
         onClick={() => navigate(`#/painel/${code}`)}
       >
-        <ArrowLeft className="size-4" /> Voltar ao painel
-      </Button>
+        <ArrowLeft className="size-5" aria-hidden /> Voltar ao painel
+      </Btn>
 
-      <div className="text-center">
-        <h1 className="text-3xl font-extrabold tracking-tight text-zinc-50">
-          Instruções para o agente de IA
+      <div className="fim-sobe mt-6">
+        <h1 className="text-balance text-4xl font-extrabold leading-[1.02] tracking-[-0.025em] text-tinta sm:text-5xl">
+          Instruções para o agente de IA<span aria-hidden className="text-verde">!</span>
         </h1>
-        <p className="mx-auto mt-2 max-w-xl text-zinc-400">
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-nevoa">
           Copie o bloco abaixo e cole nas instruções do seu agente (ou envie o link
-          desta página para ele). Código deste canal:{" "}
-          <code className="rounded bg-zinc-900 px-1.5 py-0.5 font-mono text-emerald-400">
-            {code}
-          </code>
+          desta página para ele). Código deste canal: <Codigo>{code}</Codigo>
         </p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 flex flex-wrap gap-3">
           <CopyButton
             text={full}
             label="Copiar instruções completas"
-            size="lg"
-            variant="default"
-            className="bg-emerald-600 hover:bg-emerald-500"
+            variant="verde"
+            className="min-h-14 px-7 text-lg"
           />
           <CopyButton
             text={`${origin}/#/agente/${code}`}
             label="Copiar link desta página"
-            size="lg"
+            className="min-h-14 px-7 text-lg"
           />
         </div>
       </div>
 
-      <Card className="border-emerald-900/50 bg-emerald-950/20">
-        <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <BotMessageSquare className="size-5 text-emerald-400" />
-            1. Papel do agente
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm text-zinc-300">
-            O agente trabalha em uma tarefa qualquer e, ao <strong>terminar</strong>,
-            avisa o usuário pelo canal <code className="font-mono text-emerald-400">{code}</code>{" "}
-            antes de encerrar. O aviso é uma única requisição REST.
+      <div className="mt-12">
+        <Secao numero={1} titulo="Papel do agente">
+          <p>
+            O agente trabalha em uma tarefa qualquer e, ao{" "}
+            <strong className="text-tinta">terminar</strong>, avisa o usuário pelo
+            canal <Codigo>{code}</Codigo> antes de encerrar. O aviso é uma única
+            requisição REST.
           </p>
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-zinc-400">
+          <ul className="list-disc space-y-2 pl-6 marker:text-verde">
             <li>
-              Enviar como a <strong>última ação</strong>, imediatamente antes de encerrar
-              o trabalho.
+              Enviar como a <strong className="text-tinta">última ação</strong>,
+              imediatamente antes de encerrar o trabalho.
             </li>
-            <li>Enviar <strong>apenas uma vez</strong> por tarefa.</li>
             <li>
-              Se a tarefa <strong>falhar</strong> ou for interrompida, enviar mesmo assim
-              com um título apropriado (ex.: &quot;Tarefa falhou&quot;).
+              Enviar <strong className="text-tinta">apenas uma vez</strong> por
+              tarefa.
+            </li>
+            <li>
+              Se a tarefa <strong className="text-tinta">falhar</strong> ou for
+              interrompida, enviar mesmo assim com um título apropriado (ex.:
+              &quot;Tarefa falhou&quot;).
             </li>
           </ul>
-        </CardContent>
-      </Card>
+        </Secao>
 
-      <Card className="border-zinc-800 bg-zinc-900/60">
-        <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <TerminalSquare className="size-5 text-emerald-400" />
-            2. A requisição
-          </CardTitle>
-          <CardDescription>
-            POST para o endpoint do app, com corpo JSON. Resposta 200 = aviso aceito.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <CodeBlock>{`POST ${origin}/api/notify
-Content-Type: application/json
+        <Secao numero={2} titulo="A requisição">
+          <p>POST para o endpoint do app, com corpo JSON. Resposta 200 = aviso aceito.</p>
+          <CodeBlock>{`POST ${origin}/api/notify\nContent-Type: application/json\n\n{"code":"${code}","title":"<resumo curto>","message":"<o que foi feito>"}`}</CodeBlock>
+          <CodeBlock>{`# Exemplo com curl:\ncurl -s -X POST ${origin}/api/notify \\\n  -H "Content-Type: application/json" \\\n  -d '{"code":"${code}","title":"Relatório pronto","message":"Gerei o relatório mensal em PDF e salvei em /downloads."}'`}</CodeBlock>
+        </Secao>
 
-{"code":"${code}","title":"<resumo curto>","message":"<o que foi feito>"}`}</CodeBlock>
-          <CodeBlock>{`# Exemplo com curl:
-curl -s -X POST ${origin}/api/notify \\
-  -H "Content-Type: application/json" \\
-  -d '{"code":"${code}","title":"Relatório pronto","message":"Gerei o relatório mensal em PDF e salvei em /downloads."}'`}</CodeBlock>
-        </CardContent>
-      </Card>
-
-      <Card className="border-zinc-800 bg-zinc-900/60">
-        <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <ListChecks className="size-5 text-emerald-400" />
-            3. Regras do conteúdo
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ul className="list-disc space-y-1.5 pl-5 text-sm text-zinc-400">
+        <Secao numero={3} titulo="Regras do conteúdo">
+          <ul className="list-disc space-y-2 pl-6 marker:text-verde">
             <li>
-              <code className="font-mono text-zinc-200">code</code>: use exatamente{" "}
-              <code className="font-mono text-emerald-400">{code}</code>
+              <Codigo>code</Codigo>: use exatamente <Codigo>{code}</Codigo>
             </li>
             <li>
-              <code className="font-mono text-zinc-200">title</code>: até {MAX_TITLE}{" "}
-              caracteres, resumo do resultado (ex.: &quot;Planilha pronta&quot;,
-              &quot;Deploy concluído&quot;)
+              <Codigo>title</Codigo>: até {MAX_TITLE} caracteres, resumo do resultado
+              (ex.: &quot;Planilha pronta&quot;, &quot;Deploy concluído&quot;)
             </li>
             <li>
-              <code className="font-mono text-zinc-200">message</code>: até {MAX_MESSAGE}{" "}
-              caracteres descrevendo o que foi feito e onde está o resultado
+              <Codigo>message</Codigo>: até {MAX_MESSAGE} caracteres descrevendo o
+              que foi feito e onde está o resultado
             </li>
             <li>O aviso é só um aviso: a IA não deve esperar resposta por esse canal</li>
-            <li>
-              Em caso de erro de rede, tentar mais 1 vez antes de desistir
-            </li>
+            <li>Em caso de erro de rede, tentar mais 1 vez antes de desistir</li>
           </ul>
-        </CardContent>
-      </Card>
+        </Secao>
 
-      <Card className="border-zinc-800 bg-zinc-900/60">
-        <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <Info className="size-5 text-emerald-400" />
-            4. Alternativa direta (independe do site)
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm text-zinc-400">
-            Se preferir, o agente pode publicar direto no ntfy.sh (o serviço de push que
-            o app usa por baixo dos panos). O efeito no painel é o mesmo.
+        <Secao numero={4} titulo="Alternativa direta (independe do site)">
+          <p>
+            Se preferir, o agente pode publicar direto no ntfy.sh (o serviço de push
+            que o app usa por baixo dos panos). O efeito no painel é o mesmo.
           </p>
           <CodeBlock>{`curl -s -H "Title: <resumo curto>" -d "<o que foi feito>" https://ntfy.sh/${code}`}</CodeBlock>
-          <p className="text-sm text-zinc-400">
+          <p>
             Dá para usar qualquer cliente REST: basta um POST para{" "}
-            <code className="font-mono text-zinc-200">https://ntfy.sh/{code}</code> com o
-            texto no corpo e o título no header{" "}
-            <code className="font-mono text-zinc-200">Title</code>.
+            <Codigo>https://ntfy.sh/{code}</Codigo> com o texto no corpo e o título no
+            header <Codigo>Title</Codigo>.
           </p>
-        </CardContent>
-      </Card>
+        </Secao>
+      </div>
 
-      <Card className="border-amber-900/50 bg-amber-950/20">
-        <CardContent className="flex gap-3 pt-6">
-          <AlertTriangle className="size-5 shrink-0 text-amber-400" />
-          <p className="text-sm text-amber-200/90">
-            O código é a chave do canal: qualquer pessoa que o tiver consegue enviar
-            avisos para você. Não publique o código em lugares públicos e prefira os
-            códigos longos gerados automaticamente pelo app.
-          </p>
-        </CardContent>
-      </Card>
+      <div className="mt-4 flex items-start gap-4 rounded-[28px] border border-alerta/40 bg-[#2a1e05] p-6 sm:p-7">
+        <TriangleAlert className="mt-1 size-7 shrink-0 text-alerta" aria-hidden />
+        <p className="text-base leading-relaxed text-[#fde68a] sm:text-lg">
+          O código é a chave do canal: qualquer pessoa que o tiver consegue enviar
+          avisos para você. Não publique o código em lugares públicos e prefira os
+          códigos longos gerados automaticamente pelo app.
+        </p>
+      </div>
     </div>
   )
 }

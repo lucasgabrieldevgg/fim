@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablet / dobrável aberto: conteúdo não estica de ponta a ponta. -->
+    <dimen name="margem_tela">72dp</dimen>
+    <dimen name="margem_lista">48dp</dimen>
+</resources>
