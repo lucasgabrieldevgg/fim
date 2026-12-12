@@ -94,6 +94,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 || gh release create "${GITHUB_REF_NAME}" --generate-notes
+          # `gh release view` esconde rascunhos: usa --json para não criar outra release
+          # em cima de um draft (a v7.0.2 nasceu como draft e ficou 404 para o alias).
+          if ! gh release view "${GITHUB_REF_NAME}" --json tagName >/dev/null 2>&1; then
+            gh release create "${GITHUB_REF_NAME}" --generate-notes
+          fi
           cp out/*.apk fim.apk
+          # --draft=false garante que a página de release (e o alias fim.apk) abra
+          gh release edit "${GITHUB_REF_NAME}" --draft=false
           gh release upload "${GITHUB_REF_NAME}" out/*.apk fim.apk --clobber
