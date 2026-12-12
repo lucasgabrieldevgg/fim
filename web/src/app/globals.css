@@ -307,10 +307,10 @@ html {
 }
 
 /* ===== mobile motion fix + relaxing sounds (universal layer) =====
-   Entrance animations used to start during load and finish before the
-   phone showed the page, so everything looked static. They now wait for
-   the first paint (.m-go, added by the head script; no-JS = normal). */
-.m-anim:not(.m-go) *, .m-anim:not(.m-go) *::before, .m-anim:not(.m-go) *::after{animation-play-state:paused!important}
+   Entrance animations run on CSS animation-delay alone. The old
+   .m-anim/.m-go gate paused EVERY animation until a head script's
+   rAF/timer fired; in a phone webview that can never happen, freezing
+   the hero loops. Gate removed (2026-12-12). */
 :where(svg,img){flex-shrink:0}
 @keyframes m-fade{from{opacity:0}to{opacity:1}}
 /* reduced-motion middle ground: short opacity fades only — no travel,
@@ -395,4 +395,13 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .fim-live-dot, .fim-done::after { animation: none !important; }
   .fim-done::after { transform: scaleX(1); }
+}
+/* ===== causa raiz (2026-12-12): nenhum loop depende de classe JS =====
+   O gate que pausava animações até o JS adicionar uma classe (rAF/timer)
+   foi removido: no webview do celular o timer/rAF pode nunca disparar e
+   a primeira tela congelava. Loops rodam só com CSS; entrance usa os
+   animation-delay que já existiam. prefers-reduced-motion continua
+   desligando os loops nas regras acima. */
+@media (prefers-reduced-motion: no-preference){
+.fim-toast,.fim-working,.fim-working .fim-dot,.fim-check-path,.fim-ring,.fim-marquee-track,.fim-live-dot,.fim-done::after{animation-play-state:running}
 }
