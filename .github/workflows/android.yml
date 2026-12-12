@@ -1,8 +1,8 @@
 name: android
 
 # Builda o app Android do Fim! a cada push na main (e em qualquer PR).
-# No push de uma tag vX.Y.Z o APK é enviado à release correspondente, versionado em
-# release-assets/ (o "site oficial" do APK) como anexo.
+# No push de uma tag vX.Y.Z o APK assinado é enviado à release correspondente, como
+# anexo — é a página de download oficial (o site e o README linkam o alias `fim.apk`).
 
 on:
   push:
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    name: APK (assembleDebug)
+    name: APK (assembleRelease)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -35,14 +35,50 @@ jobs:
       - name: Gradle
         uses: gradle/actions/setup-gradle@v6
 
+      # A chave de assinatura do app vive só nos secrets do repositório (nunca no git).
+      # Sem os secrets, o APK sai sem assinatura e o CI avisa — não publica chave nenhuma.
+      - name: Preparar a chave de assinatura
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FIM_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.FIM_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.FIM_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.FIM_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ]; then
+            echo "::error title=Assinatura ausente::Faltam os secrets FIM_KEYSTORE_BASE64 / FIM_KEYSTORE_PASSWORD / FIM_KEY_ALIAS / FIM_KEY_PASSWORD. A release sairia sem assinatura — abortando."
+            exit 1
+          fi
+          umask 077
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fim-release.jks"
+          {
+            echo "FIM_KEYSTORE=$RUNNER_TEMP/fim-release.jks"
+            echo "FIM_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+            echo "FIM_KEY_ALIAS=$KEY_ALIAS"
+            echo "FIM_KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}"
+          } >> "$GITHUB_ENV"
+
       - name: Build
         working-directory: android
-        run: gradle assembleDebug --no-daemon --stacktrace
+        # `assemble` compila as variantes debug e release: debug valida o build em PRs,
+        # release é o que vai para a release (assinado quando a chave está presente).
+        run: gradle assemble assembleRelease --no-daemon --stacktrace
+
+      - name: Conferir a versão do APK
+        run: |
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | tail -1)
+          "$AAPT2" dump badging android/app/build/outputs/apk/release/app-release*.apk | head -1
+
+      - name: Verificar a assinatura (release)
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | tail -1)
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk | head -4
 
       - name: Renomear o APK
         run: |
           mkdir -p out
-          cp android/app/build/outputs/apk/debug/app-debug.apk "out/fim-${GITHUB_REF_NAME//\//-}.apk"
+          cp android/app/build/outputs/apk/release/app-release*.apk "out/fim-${GITHUB_REF_NAME//\//-}.apk"
 
       - name: Upload do APK
         uses: actions/upload-artifact@v6
@@ -51,8 +87,8 @@ jobs:
           path: out/*.apk
           if-no-files-found: error
 
-      # Somente em tag: o APK vai para a release da tag (a página de download oficial),
-      # com um alias estável `fim.apk` em toda versão — é o que o site e o README linkam.
+      # Somente em tag: o APK vai para a release da tag, com um alias estável `fim.apk`
+      # em toda versão — é o que o site e o README linkam.
       - name: Publicar na release
         if: startsWith(github.ref, 'refs/tags/v')
         env:

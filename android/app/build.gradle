@@ -5,17 +5,34 @@ android {
     compileSdk 36
 
     defaultConfig {
-        // Mesmo applicationId e assinatura do fork v1 (1.25.2-fim.1): instala por cima.
+        // Mesmo applicationId do fork v1 (1.25.2-fim.1) e das versões 2.x: instala por cima.
         applicationId "gg.lucasgabrieldevgg.fim"
         minSdk 26
         targetSdk 36
-        versionCode 102
-        versionName "2.1.1"
+        // 7.0.0 saiu assinada com a chave de debug; quem já instalou precisa de um código
+        // maior para receber a troca de signatário. 7.0.1 é a primeira com a chave do app.
+        versionCode 70001
+        versionName "7.0.1"
+    }
+
+    // A assinatura vem sempre do CI (keystore nos secrets). Sem secrets — builds locais,
+    // PRs de forks — o APK sai sem assinatura, e aí nenhuma chave é inventada.
+    signingConfigs {
+        release {
+            def store = System.getenv("FIM_KEYSTORE")
+            if (store) {
+                storeFile file(store)
+                storePassword System.getenv("FIM_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("FIM_KEY_ALIAS")
+                keyPassword System.getenv("FIM_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig = System.getenv("FIM_KEYSTORE") ? signingConfigs.release : null
         }
     }
 
