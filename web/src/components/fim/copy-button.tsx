@@ -2,21 +2,19 @@
 
 import { useState } from "react"
 import { Check, Copy } from "lucide-react"
-import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
+import { Btn } from "./primitives"
 
 export function CopyButton({
   text,
   label,
-  size = "sm",
-  variant = "outline",
+  variant = "contorno",
   className,
   "aria-label": ariaLabel,
 }: {
   text: string
   label?: string
-  size?: "sm" | "default" | "lg"
-  variant?: "outline" | "default" | "secondary" | "ghost"
+  variant?: "verde" | "contorno" | "fantasma" | "escuro"
   className?: string
   "aria-label"?: string
 }) {
@@ -42,18 +40,21 @@ export function CopyButton({
   }
 
   return (
-    <Button
-      size={size}
-      variant={variant}
+    <Btn
+      variant={copied ? "verde" : variant}
       onClick={copy}
       className={className}
       aria-label={ariaLabel ?? label ?? (copied ? "Copiado" : "Copiar")}
     >
-      {copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}
+      {copied ? (
+        <Check className="size-5" aria-hidden />
+      ) : (
+        <Copy className="size-5" aria-hidden />
+      )}
       {label ?? (copied ? "Copiado" : "Copiar")}
       <span aria-live="polite" className="sr-only">
         {copied ? "Copiado para a área de transferência" : ""}
       </span>
-    </Button>
+    </Btn>
   )
 }

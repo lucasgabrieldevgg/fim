@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Marca do Fim!: exclamação arredondada (barra + ponto) em verde vivo,
+  a mesma forma do ícone do app. Sem tint = cores da marca; com
+  app:tint="?attr/colorPrimary" vira monocromática e segue o tema/dinâmico.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M12,2.6c-1.55,0 -2.8,1.25 -2.8,2.8v7.6c0,1.55 1.25,2.8 2.8,2.8s2.8,-1.25 2.8,-2.8V5.4c0,-1.55 -1.25,-2.8 -2.8,-2.8z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M12,17.1c-1.38,0 -2.5,1.12 -2.5,2.5s1.12,2.5 2.5,2.5 2.5,-1.12 2.5,-2.5 -1.12,-2.5 -2.5,-2.5z" />
+</vector>

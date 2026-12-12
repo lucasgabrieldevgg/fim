@@ -23,9 +23,14 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.color.DynamicColors;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -48,7 +53,9 @@ import okhttp3.Response;
 
 /**
  * Duas telas numa activity só: setup (colar código) e lista de avisos.
- * Design segue o Fim! web: dark, verde #16A34A, cards arredondados.
+ * Design Material 3 (Android 15): tema claro/escuro do sistema, Dynamic
+ * Color (Material You) no Android 12+ com fallback na paleta da marca
+ * (preto/branco/verde vivo, coerente com a web) e edge-to-edge.
  */
 public class MainActivity extends AppCompatActivity implements Bus.Listener {
     private static final String SITE = "https://fim-flax.vercel.app";
@@ -74,8 +81,22 @@ public class MainActivity extends AppCompatActivity implements Bus.Listener {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Material You (Android 12+); sem ele, vale a paleta da marca do tema.
+        DynamicColors.applyToActivityIfAvailable(this);
         super.onCreate(savedInstanceState);
+        // Edge-to-edge: conteúdo atrás das barras, insets viram padding da raiz.
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
         setContentView(R.layout.activity_main);
+        View raiz = findViewById(R.id.raiz);
+        ViewCompat.setOnApplyWindowInsetsListener(raiz, (v, insets) -> {
+            Insets barras = insets.getInsets(
+                    WindowInsetsCompat.Type.systemBars()
+                            | WindowInsetsCompat.Type.displayCutout());
+            int ime = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+            v.setPadding(barras.left, barras.top, barras.right,
+                    Math.max(barras.bottom, ime));
+            return insets;
+        });
         store = new Store(this);
 
         telaSetup = findViewById(R.id.tela_setup);
@@ -98,17 +119,13 @@ public class MainActivity extends AppCompatActivity implements Bus.Listener {
         findViewById(R.id.btn_criar).setOnClickListener(v -> criarCodigo());
         findViewById(R.id.btn_copiar_gerado).setOnClickListener(v ->
                 copiar(codigoGerado));
-        TextView instrucoes = findViewById(R.id.txt_instrucoes);
-        instrucoes.setPaintFlags(instrucoes.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
-        instrucoes.setOnClickListener(v -> {
+        findViewById(R.id.txt_instrucoes).setOnClickListener(v -> {
             if (codigoGerado != null) abrirUrl(SITE + "/#/agente/" + codigoGerado);
         });
         findViewById(R.id.btn_bateria).setOnClickListener(v ->
                 startActivity(new Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)));
         findViewById(R.id.txt_como_pegar).setOnClickListener(v ->
                 abrirUrl(COMO_FUNCIONA));
-        TextView comoPegar = findViewById(R.id.txt_como_pegar);
-        comoPegar.setPaintFlags(comoPegar.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         txtCodigo.setOnClickListener(v -> copiar(txtCodigo.getText() == null ? null : txtCodigo.getText().toString()));
     }
 
@@ -245,7 +262,7 @@ public class MainActivity extends AppCompatActivity implements Bus.Listener {
                             String titulo = it.optString("title", "");
                             novos.add(new FimItem(
                                     "web-" + it.optString("id", String.valueOf(ms)),
-                                    titulo.isEmpty() ? "🏁 Fim!" : titulo,
+                                    titulo.isEmpty() ? "Fim!" : titulo,
                                     it.optString("message", ""),
                                     ms));
                         }
@@ -416,7 +433,7 @@ public class MainActivity extends AppCompatActivity implements Bus.Listener {
         @Override
         public void onBindViewHolder(@NonNull VH h, int pos) {
             FimItem it = itens.get(pos);
-            h.titulo.setText(it.title.isEmpty() ? "🏁 Fim!" : it.title);
+            h.titulo.setText(it.title.isEmpty() ? "Fim!" : it.title);
             if (it.message.isEmpty()) {
                 h.mensagem.setVisibility(View.GONE);
             } else {

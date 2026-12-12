@@ -1,131 +1,81 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+  Fim! — identidade "ponto final"
+  A logo manda: quadrado preto, exclamação branca, ponto verde vivo.
+  Daí saem as cores (noite/mata = pretos esverdeados, verde = o ponto),
+  os cantos bem redondos (28px, como o app Android Material 3)
+  e o motivo gráfico que se repete: barra + ponto.
+*/
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-fim-sans);
   --font-mono: var(--font-fim-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-noite: #060d09; /* fundo: preto com fundo verde */
+  --color-mata: #0c1a12; /* superfície principal */
+  --color-mata-2: #12241a; /* superfície elevada */
+  --color-mata-3: #1a3324; /* superfície de destaque / hover */
+  --color-tinta: #f2f7f2; /* texto principal (branco esverdeado) */
+  --color-nevoa: #a9bfa9; /* texto secundário */
+  --color-musgo: #81957f; /* texto terciário (ainda ≥ 4.5:1 no fundo) */
+  --color-verde: #22c55e; /* o ponto da logo */
+  --color-verde-claro: #4ade80; /* verde para texto sobre fundo escuro */
+  --color-verde-fundo: #03130a; /* texto sobre o verde vivo */
+  --color-linha: rgb(190 242 208 / 0.14); /* bordas */
+  --color-alerta: #fbbf24;
+  --color-perigo: #fca5a5;
+  --color-perigo-fundo: #3d0a0a;
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
   color-scheme: dark;
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
 }
 
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
+html {
+  scroll-padding-top: 6rem;
+  scrollbar-width: thin;
+  scrollbar-color: #1a3324 transparent;
 }
 
-/* Scrollbar fina para listas longas (histórico de avisos, blocos de código) */
+body {
+  background-color: var(--color-noite);
+  color: var(--color-tinta);
+  font-family: var(--font-fim-sans), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* Superfícies do navegador na paleta da marca */
+::selection {
+  background-color: var(--color-verde);
+  color: var(--color-verde-fundo);
+}
+
+input,
+textarea {
+  caret-color: var(--color-verde-claro);
+}
+
+html::-webkit-scrollbar {
+  width: 10px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background-color: #1a3324;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background-color: #26513a;
+}
+
+/* Scrollbar fina para listas e blocos de código */
 .scroll-thin {
   scrollbar-width: thin;
-  scrollbar-color: oklch(0.4 0 0) transparent;
+  scrollbar-color: #26513a transparent;
 }
 .scroll-thin::-webkit-scrollbar {
   width: 8px;
@@ -135,72 +85,125 @@
   background: transparent;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background-color: oklch(0.35 0 0);
+  background-color: #26513a;
   border-radius: 9999px;
   border: 2px solid transparent;
   background-clip: content-box;
 }
-.scroll-thin::-webkit-scrollbar-thumb:hover {
-  background-color: oklch(0.5 0 0);
-}
 
-/* Superfícies do navegador tematizadas: seleção, caret e scrollbar da página
-   seguem a paleta emerald/zinc em vez dos defaults do browser */
-::selection {
-  background-color: oklch(0.696 0.17 162.48 / 0.35);
-}
-
-input,
-textarea {
-  caret-color: oklch(0.696 0.17 162.48);
-}
-
-html {
-  scrollbar-width: thin;
-  scrollbar-color: oklch(0.32 0 0) transparent;
-}
-html::-webkit-scrollbar {
-  width: 10px;
-}
-html::-webkit-scrollbar-track {
-  background: transparent;
-}
-html::-webkit-scrollbar-thumb {
-  background-color: oklch(0.3 0 0);
-  border-radius: 9999px;
-  border: 2px solid transparent;
-  background-clip: content-box;
-}
-html::-webkit-scrollbar-thumb:hover {
-  background-color: oklch(0.45 0 0);
-}
-
-/* Acessibilidade: foco de teclado sempre visível na cor da marca,
-   âncoras não ficam escondidas atrás do header fixo e quem prefere
-   menos movimento não recebe animações decorativas. */
+/* Foco de teclado sempre visível, na cor do ponto */
 :focus-visible {
-  outline: 2px solid oklch(0.765 0.177 163.22);
-  outline-offset: 2px;
+  outline: 3px solid var(--color-verde-claro);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-html {
-  scroll-padding-top: 5rem;
+
+/* Número vazado dos passos (contorno verde, sem preenchimento) */
+.numero-vazado {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-verde);
 }
-/* Entrada em cascata da landing (só transform/opacity; o bloco
-   prefers-reduced-motion abaixo desliga tudo). */
-@keyframes fim-rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+
+/* O ponto da logo caindo no lugar — o momento de movimento da landing */
+@keyframes ponto-cai {
+  0% {
+    transform: translateY(-46px) scale(0.6);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(4px) scale(1.12);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-5px) scale(0.96);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
 }
-.fim-rise { animation: fim-rise 520ms cubic-bezier(.22,.61,.36,1) both; }
-.fim-rise-1 { animation-delay: 70ms; }
-.fim-rise-2 { animation-delay: 140ms; }
-.fim-rise-3 { animation-delay: 210ms; }
+.ponto-cai {
+  animation: ponto-cai 700ms cubic-bezier(0.22, 0.61, 0.36, 1) 250ms both;
+}
+
+/* Entrada suave dos blocos principais */
+@keyframes fim-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fim-sobe {
+  animation: fim-sobe 560ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.fim-sobe-1 {
+  animation-delay: 90ms;
+}
+.fim-sobe-2 {
+  animation-delay: 180ms;
+}
+
+/* Faixa verde inclinada com o grito da marca */
+@keyframes fim-faixa {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.fim-faixa-trilho {
+  animation: fim-faixa 26s linear infinite;
+}
+
+/* Alarme tocando: o cartaz do último aviso pulsa invertido */
+@keyframes fim-alarme {
+  0%,
+  100% {
+    background-color: var(--color-perigo-fundo);
+  }
+  50% {
+    background-color: #7f1d1d;
+  }
+}
+.fim-alarme {
+  animation: fim-alarme 900ms ease-in-out infinite;
+}
+
+/* Ponto de status "tempo real": o ponto da logo, vivo */
+@keyframes fim-pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgb(34 197 94 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(34 197 94 / 0);
+  }
+}
+.fim-pulso {
+  animation: fim-pulso 1.8s ease-out infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .fim-faixa-trilho {
+    animation: none !important;
+  }
+  .fim-alarme {
+    animation: none !important;
+    background-color: #7f1d1d;
   }
 }

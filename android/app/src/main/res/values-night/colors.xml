@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Paleta escura da marca Fim!: fundo preto-esverdeado (#0A0F0C, o mesmo da
+  web) com verde vivo. Fallback quando não há Dynamic Color.
+-->
+<resources>
+    <!-- Papéis Material 3 — tema escuro -->
+    <color name="md_primary">#63DC8F</color>
+    <color name="md_on_primary">#003914</color>
+    <color name="md_primary_container">#005227</color>
+    <color name="md_on_primary_container">#8AF7AE</color>
+    <color name="md_secondary">#B0CCB8</color>
+    <color name="md_on_secondary">#1C3526</color>
+    <color name="md_secondary_container">#334C3C</color>
+    <color name="md_on_secondary_container">#CCE8D4</color>
+    <color name="md_tertiary">#A5D58A</color>
+    <color name="md_on_tertiary">#1F3700</color>
+    <color name="md_tertiary_container">#2F4F10</color>
+    <color name="md_on_tertiary_container">#C0F09B</color>
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+    <color name="md_surface">#0A0F0C</color>
+    <color name="md_on_surface">#DFE7DF</color>
+    <color name="md_surface_variant">#404A42</color>
+    <color name="md_on_surface_variant">#BFC9C0</color>
+    <color name="md_outline">#8A958C</color>
+    <color name="md_outline_variant">#404A42</color>
+    <color name="md_surface_container_lowest">#050805</color>
+    <color name="md_surface_container_low">#121814</color>
+    <color name="md_surface_container">#161D18</color>
+    <color name="md_surface_container_high">#202822</color>
+    <color name="md_surface_container_highest">#2A332C</color>
+    <color name="md_inverse_surface">#DFE7DF</color>
+    <color name="md_inverse_on_surface">#1B241D</color>
+    <color name="md_inverse_primary">#0B6E2F</color>
+    <color name="md_scrim">#000000</color>
+
+    <!-- Nomes legados (MainActivity / drawables) -->
+    <color name="fundo">#0A0F0C</color>
+    <color name="surface">#161D18</color>
+    <color name="surface_hi">#202822</color>
+    <color name="trace">#404A42</color>
+    <color name="texto">#DFE7DF</color>
+    <color name="mudo">#BFC9C0</color>
+    <color name="verde">#16A34A</color>
+    <color name="verde_claro">#63DC8F</color>
+    <color name="vermelho">#FFB4AB</color>
+    <color name="ambar">#FFB951</color>
+    <color name="branco">#FFFFFF</color>
+</resources>

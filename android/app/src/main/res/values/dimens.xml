@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Margem lateral das telas (compacto); telas largas ganham respiro. -->
+    <dimen name="margem_tela">24dp</dimen>
+    <dimen name="margem_lista">16dp</dimen>
+</resources>

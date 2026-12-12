@@ -1,14 +1,55 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Paleta clara da marca Fim! (preto/branco/verde vivo, coerente com a web).
+  É o fallback quando o Dynamic Color (Material You) não está disponível;
+  no Android 12+ o DynamicColors sobrepõe estes papéis com as cores do papel
+  de parede. Os nomes legados (fundo, surface, texto…) continuam existindo
+  porque o MainActivity e drawables antigos os referenciam.
+-->
 <resources>
-    <color name="fundo">#0A0F0C</color>
-    <color name="surface">#121A15</color>
-    <color name="surface_hi">#1A251D</color>
-    <color name="trace">#22302A</color>
-    <color name="texto">#E8F1EB</color>
-    <color name="mudo">#8FA89A</color>
-    <color name="verde">#16A34A</color>
-    <color name="verde_claro">#22C55E</color>
-    <color name="vermelho">#EF4444</color>
-    <color name="ambar">#F59E0B</color>
+    <!-- Papéis Material 3 — tema claro -->
+    <color name="md_primary">#0B6E2F</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#A9F2BC</color>
+    <color name="md_on_primary_container">#00210C</color>
+    <color name="md_secondary">#47634F</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#C9E9D2</color>
+    <color name="md_on_secondary_container">#0A2012</color>
+    <color name="md_tertiary">#3D6A20</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#C0F09B</color>
+    <color name="md_on_tertiary_container">#0D2000</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+    <color name="md_surface">#F6FAF6</color>
+    <color name="md_on_surface">#0D130E</color>
+    <color name="md_surface_variant">#DDE8DE</color>
+    <color name="md_on_surface_variant">#3F4C41</color>
+    <color name="md_outline">#6E7B6F</color>
+    <color name="md_outline_variant">#BFCBBF</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#EFF5EF</color>
+    <color name="md_surface_container">#E9F0E9</color>
+    <color name="md_surface_container_high">#E3EBE3</color>
+    <color name="md_surface_container_highest">#DDE6DD</color>
+    <color name="md_inverse_surface">#1C261E</color>
+    <color name="md_inverse_on_surface">#EDF3ED</color>
+    <color name="md_inverse_primary">#63DC8F</color>
+    <color name="md_scrim">#000000</color>
+
+    <!-- Nomes legados (MainActivity / drawables) -->
+    <color name="fundo">#F6FAF6</color>
+    <color name="surface">#EFF5EF</color>
+    <color name="surface_hi">#E3EBE3</color>
+    <color name="trace">#BFCBBF</color>
+    <color name="texto">#0D130E</color>
+    <color name="mudo">#3F4C41</color>
+    <color name="verde">#0B6E2F</color>
+    <color name="verde_claro">#0B6E2F</color>
+    <color name="vermelho">#BA1A1A</color>
+    <color name="ambar">#8A5A00</color>
     <color name="branco">#FFFFFF</color>
 </resources>
