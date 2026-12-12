@@ -1,14 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Identidade Fim!: Space Grotesk (títulos/UI) + JetBrains Mono (códigos).
+// Nada de Geist, a fonte padrão do template Next/Vercel.
+const fimSans = Space_Grotesk({
+  variable: "--font-fim-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const fimMono = JetBrains_Mono({
+  variable: "--font-fim-mono",
   subsets: ["latin"],
 });
 
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Fim!" }],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: "/icon-192.png",
+    icon: "/logo.svg",
     apple: "/icon-192.png",
   },
   openGraph: {
@@ -37,6 +39,7 @@ export const metadata: Metadata = {
       "Notificação e alarme quando o agente de IA termina a tarefa. Basta uma requisição REST.",
     siteName: "Fim!",
     type: "website",
+    images: ["/icon-512.png"],
   },
 };
 
@@ -54,7 +57,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${fimSans.variable} ${fimMono.variable} antialiased bg-background text-foreground`}
       >
         {children}
       </body>

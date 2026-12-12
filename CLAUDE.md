@@ -20,3 +20,6 @@ Android + API REST num app só, sem cadastro, sem login, sem rastreamento
 - Nada de hero centralizado com título genérico; layout assimétrico, texto à esquerda.
 - Nada de emoji como ícone; use formas, linhas ou SVG simples.
 - Nada de cards todos iguais em fileira; varie tamanhos e espaçamentos.
+
+## Identidade
+- Marca: check esmeralda que termina no ponto do "!" sobre zinco sólido (`web/public/logo.svg`); Space Grotesk + JetBrains Mono; UI em pt-BR (audiência local). Ícones raster (`icon-192/512.png`, APK) ainda têm o render antigo — regenerar a partir do `logo.svg` numa passada com acesso a binário.

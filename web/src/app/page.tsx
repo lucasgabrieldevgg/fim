@@ -34,7 +34,7 @@ export default function Home() {
       >
         Pular para o conteúdo
       </a>
-      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-zinc-800/80 bg-zinc-950">
         <div className="mx-auto flex w-full max-w-4xl items-center justify-between px-4 py-3">
           <button
             onClick={() => navigate("#/")}
@@ -42,7 +42,7 @@ export default function Home() {
             aria-label="Ir para o início"
           >
             <img
-              src="/icon-512.png"
+              src="/logo.svg"
               alt=""
               width={32}
               height={32}

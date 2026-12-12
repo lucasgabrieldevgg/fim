@@ -6,8 +6,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-fim-sans);
+  --font-mono: var(--font-fim-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -185,6 +185,17 @@ html::-webkit-scrollbar-thumb:hover {
 html {
   scroll-padding-top: 5rem;
 }
+/* Entrada em cascata da landing (só transform/opacity; o bloco
+   prefers-reduced-motion abaixo desliga tudo). */
+@keyframes fim-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.fim-rise { animation: fim-rise 520ms cubic-bezier(.22,.61,.36,1) both; }
+.fim-rise-1 { animation-delay: 70ms; }
+.fim-rise-2 { animation-delay: 140ms; }
+.fim-rise-3 { animation-delay: 210ms; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/public/icon-192.png" alt="Ícone do Fim!" width="96" height="96" />
+<img src="web/public/logo.svg" alt="Logo do Fim!" width="96" height="96" />
 
 # Fim!
 

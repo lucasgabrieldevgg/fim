@@ -81,7 +81,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
   return (
     <div className="mx-auto w-full max-w-4xl px-4 py-10 sm:py-16">
       {/* Hero */}
-      <div className="text-center">
+      <div className="fim-rise text-center">
         <Badge
           variant="outline"
           className="gap-1.5 border-emerald-800 bg-emerald-950/40 text-emerald-400"
@@ -102,7 +102,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
       </div>
 
       {/* Entrada de código */}
-      <Card className="mt-10 border-zinc-800 bg-zinc-900/60">
+      <Card className="fim-rise fim-rise-1 mt-10 border-zinc-800 bg-zinc-900">
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <KeyRound className="size-5 text-emerald-400" />
@@ -219,7 +219,7 @@ export function Landing({ navigate }: { navigate: (to: string) => void }) {
       </ol>
 
       {/* Selos */}
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-400">
+      <div className="fim-rise fim-rise-2 mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-zinc-400">
         <span className="flex items-center gap-2">
           <BellRing className="size-4 text-emerald-500" /> Notificação + título customizado
         </span>
