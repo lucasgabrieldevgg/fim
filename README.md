@@ -150,3 +150,9 @@ fim/
 ## Licença
 
 [MIT](LICENSE) · `android-ntfy-fork/` sob Apache 2.0.
+
+> `android-ntfy-fork/` é um fork de
+> [binwiederhier/ntfy-android](https://github.com/binwiederhier/ntfy-android),
+> licenciado sob a Apache License 2.0 (ver
+> [`android-ntfy-fork/LICENSE`](android-ntfy-fork/LICENSE)). Os avisos
+> originais são preservados.
